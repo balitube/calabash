@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>葫芦神话 Wiki</title>
+<link rel="icon" href="images/golden_calabash.png">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-Hans" href="zh-hans.html">
+<link rel="alternate" hreflang="zh-Hant" href="zh-hant.html">
+<link rel="alternate" hreflang="ja" href="ja.html">
+<style>
+:root{
+  --bg:#f3f4f5; --surface:#ffffff; --surface-2:#eceef0; --text:#24272b; --muted:#646a71;
+  --border:#dcdfe3; --accent:#4f7a2a; --accent-2:#b8860b; --cord:#b3322b; --link:#3d6b1d;
+  --code-bg:#e8eaed; --shadow:0 1px 2px rgba(20,25,30,.05),0 4px 16px rgba(20,25,30,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181a; --surface:#1f2224; --surface-2:#282b2e; --text:#e6e8ea; --muted:#9ea3a8;
+    --border:#363a3e; --accent:#9cc56a; --accent-2:#e2b54a; --cord:#e0675e; --link:#a9d277;
+    --code-bg:#2c3033; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181a; --surface:#1f2224; --surface-2:#282b2e; --text:#e6e8ea; --muted:#9ea3a8;
+  --border:#363a3e; --accent:#9cc56a; --accent-2:#e2b54a; --cord:#e0675e; --link:#a9d277;
+  --code-bg:#2c3033; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+@media (max-width:600px){html{scroll-padding-top:112px}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei","Noto Sans CJK SC",sans-serif;}
+a{color:var(--link)}
+img{max-width:100%;height:auto}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font-size:.92em}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand-icon{width:24px;height:24px;image-rendering:pixelated;display:block}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs a{padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:14px;border:1px solid transparent}
+.langs a:hover{color:var(--text);border-color:var(--border)}
+.langs a[aria-current="page"]{background:var(--accent);color:var(--bg);font-weight:600}
+.layout{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:980px){.layout{grid-template-columns:240px minmax(0,1fr)}}
+.toc{font-size:14px}
+.toc ul{list-style:disc;margin:0;padding:0 0 0 1.2em}
+.toc li{padding:3px 0}
+.toc li::marker{color:var(--muted)}
+.toc li:has(a.active)::marker{color:var(--accent)}
+.toc li a{color:var(--muted);text-decoration:none}
+.toc li a:hover,.toc li a.active{color:var(--text)}
+.toc li a.active{font-weight:600}
+.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+@media (min-width:980px){.toc-inner{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}}
+.toc details summary{cursor:pointer;font-weight:600;padding:8px 0}
+@media (min-width:980px){.toc details summary{display:none}}
+@media (max-width:979px){.toc h2{display:none}.toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px 16px 10px}}
+main{min-width:0}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow);
+  display:grid;gap:16px;margin-bottom:24px}
+.hero img{border-radius:10px;display:block;width:100%;max-width:720px}
+.hero p.tagline{font-size:1.15rem;margin:0;color:var(--muted)}
+h1{font-size:2rem;line-height:1.2;margin:0}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 24px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
+h2{font-size:1.5rem;line-height:1.3;margin:20px 0 8px;padding-bottom:8px;border-bottom:2px solid var(--surface-2)}
+h3{font-size:1.12rem;margin:22px 0 6px;color:var(--accent)}
+figure{margin:12px 0}
+figure img{border-radius:10px;border:1px solid var(--border);display:block}
+blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--accent-2);background:var(--surface-2);border-radius:0 8px 8px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap}
+.outro{text-align:center;color:var(--muted);font-size:1.05rem;padding:8px 8px 0}
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center;padding:20px 16px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="#top"><img class="brand-icon" src="images/golden_calabash.png" alt="" width="24" height="24">葫芦神话 Wiki</a>
+<nav class="langs" aria-label="Language"><a href="index.html" hreflang="en" lang="en">English</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="page">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a></nav>
+</div></header>
+<div class="layout" id="top">
+<aside class="toc"><div class="toc-inner"><details open><summary>目录</summary>
+<h2>目录</h2>
+<ul>
+<li><a href="#why">引言</a></li>
+<li><a href="#growing">种植葫芦</a></li>
+<li><a href="#dried">干葫芦</a></li>
+<li><a href="#flask">葫芦药瓶</a></li>
+<li><a href="#talisman">画符台</a></li>
+<li><a href="#sealing">收妖葫芦</a></li>
+<li><a href="#quelling">镇妖葫芦</a></li>
+<li><a href="#realm">乾坤葫芦</a></li>
+<li><a href="#hulusi">葫芦丝</a></li>
+<li><a href="#puppet">葫芦傀儡</a></li>
+<li><a href="#swallows">葫芦鸟屋与燕子</a></li>
+<li><a href="#items">物品一览</a></li>
+<li><a href="#versions">支持版本</a></li>
+<li><a href="#modpacks">整合包</a></li>
+</ul></details></div></aside>
+<main>
+<div class="hero">
+<img src="images/logo.png" alt="葫芦神话 logo">
+<h1>葫芦神话（Calabash）</h1>
+<p class="tagline">种下一颗葫芦，在 Minecraft 里体验世界各地关于葫芦的故事。</p>
+</div>
+
+<section class="card">
+<h2 id="why">引言</h2>
+<figure><img src="images/calabash_trellis.webp" alt="葫芦架" loading="lazy"></figure>
+<p>葫芦神话以农作物“葫芦”为载体，把世界各地和葫芦有关的生活与故事带进 Minecraft。目前已加入的内容参考了中国神话与武侠中的药葫芦、收妖葫芦、镇妖葫芦和装着一方天地的乾坤葫芦，北美民俗中挂在高杆上招引紫崖燕的葫芦鸟屋，以及韩国传说《兴夫传》里燕子衔来葫芦种子的故事；此外还有照看田园的葫芦傀儡。</p>
+<p>葫芦是人类最早驯化的植物之一。它原产非洲，在农业萌芽的年代就随着人类的迁徙传遍了亚洲和美洲；浙江河姆渡遗址中出土过约七千年前的葫芦籽。在陶器普及之前，晒干的葫芦就是现成的水壶、碗和瓢。</p>
+<p>在世界各地，葫芦都是一个“装得下东西”的符号：</p>
+<h3>中国</h3>
+<ul>
+<li><strong>悬壶济世</strong>：《后汉书》记载，卖药的壶公在铺子前挂一只葫芦，收摊后跳进葫芦里，里面是一座宫殿楼阁。后来医者以“悬壶”为业，“壶中天地”也成了别有洞天的代称。</li>
+<li><strong>宝葫芦收妖</strong>：《西游记》里银角大王的紫金红葫芦，叫一声名字，答应了就会被收进去。</li>
+<li><strong>福禄</strong>：“葫芦”谐音“福禄”，藤蔓绵长、籽粒众多，寓意多子多福。</li>
+<li><strong>依葫芦画瓢</strong>：瓢就是剖开的葫芦，这句俗语说明了它在日常生活中的普遍。</li>
+</ul>
+<h3>韩国</h3>
+<ul>
+<li><strong>《兴夫传》</strong>：朝鲜王朝后期的盘索里小说。兴夫救治了断腿的燕子，燕子衔回一颗葫芦种子，结出的葫芦锯开后满是金银；贪心的哥哥孬夫故意弄断燕子的腿，锯开的葫芦里却跑出了灾祸。锯葫芦的唱段《박타령》至今仍是盘索里名段。</li>
+<li><strong>朴赫居世</strong>：据《三国史记》《三国遗事》记载，新罗始祖生于一颗形似葫芦的大卵，韩语里葫芦叫“박”，因此以“朴”为姓。</li>
+<li><strong>瓠公</strong>：《三国史记》中新罗初年的大臣，传说他渡海而来时腰间系着葫芦，因此被称为“瓠公”。</li>
+</ul>
+<h3>北美</h3>
+<ul>
+<li><strong>紫崖燕葫芦屋</strong>：乔克托、契卡索等东南部原住民把掏空的葫芦挂在削去枝叶的树杆上，招引紫崖燕筑巢，帮忙驱赶乌鸦、守护庄稼。18 世纪的博物学家凯茨比和 19 世纪初威尔逊的《美国鸟类学》都记录过这一做法；如今东部的紫崖燕几乎完全依赖人类提供的巢屋繁殖。</li>
+<li><strong>葫芦摇铃</strong>：切罗基等许多部族在仪式和舞蹈中使用装着种子或小石子的葫芦摇铃。</li>
+</ul>
+<p>本模组从一颗种子出发，把这些和葫芦有关的生活用品与传说依次加入游戏。</p>
+</section>
+
+<section class="card">
+<h2 id="growing">种植葫芦</h2>
+<h3>生长方式</h3>
+<p>现实中的葫芦是一年生攀缘草本，茎上长有卷须，能沿着篱笆、竹竿向上攀爬。叶片大而呈心形，开白色的花，傍晚开放；果实先是嫩绿色，老熟后外皮转黄、变硬，晒干后可作容器。农家常搭“葫芦架”，让藤爬满架顶，葫芦从头顶垂下。模组中的葫芦按照这一方式生长。</p>
+<h3>从种子到葫芦架</h3>
+<ol>
+<li><strong>播种</strong>：把葫芦种子种在耕地上，长出葫芦茎，经过 8 个阶段长成。</li>
+<li><strong>上墙</strong>：茎长成后，会贴着旁边的墙面向上长出第一节藤蔓，因此种植时需要在旁边留一面墙。</li>
+<li><strong>向上蔓延</strong>：藤蔓一节一节向上攀爬，最高 8 格；超过 4 格后，每高一格生长速度略微降低。骨粉可以催生。</li>
+<li><strong>攀爬竿子</strong>：除完整的墙面外，栅栏、石墙、铁栏杆、锁链、竹子、避雷针、末地烛都可以攀爬，藤蔓贴着竿子表面生长。</li>
+<li><strong>翻上天花板</strong>：藤蔓爬到顶部碰到天花板时会转向，沿天花板水平延伸，葫芦从上方垂挂下来，形成葫芦架。天花板可以是方块的底面，也可以是横向搭起的栅栏或竹竿。</li>
+<li><strong>两株相接</strong>：藤尖长到另一株葫芦藤时会长出大叶，可以开花结果，骨粉同样有效；被竹架尽头挡住的藤尖保持嫩藤状态。</li>
+</ol>
+<blockquote>藤蔓生长需要光照等级不低于 9。</blockquote>
+<h3>开花与结果</h3>
+<p>每一节藤蔓依次经历：<strong>藤叶 → 白花 → 小青果 → 中青果 → 大青果 → 黄熟葫芦</strong>。</p>
+<p>同一株葫芦只在奇数节或偶数节结果，相邻两节不会同时开花。从根部或中间破坏藤蔓时，上方的整条藤（包括天花板上的部分）会随之断落。</p>
+<h3>采摘</h3>
+<div class="table-wrap"><table>
+<tr><th>采摘方式</th><th>得到</th></tr>
+<tr><td>空手右键黄熟的葫芦</td><td>一个<strong>葫芦</strong>，藤蔓保留并继续结果</td></tr>
+<tr><td>用剪刀剪青果</td><td>一个<strong>小葫芦</strong>（嫩葫芦），藤蔓退回开花阶段</td></tr>
+<tr><td>直接破坏藤蔓</td><td>葫芦种子；有果实时连果实一起掉落</td></tr>
+</table></div>
+<p>小葫芦对应现实中可作蔬菜的嫩葫芦（瓠子），可以食用。</p>
+<h3>葫芦瓤</h3>
+<p>一个小葫芦放入合成格可取出 <strong>4 份葫芦瓤</strong>。葫芦瓤可以生吃，放入熔炉、烟熏炉或营火可烤成<strong>烤葫芦瓤</strong>，饱食度与烤马铃薯相同。</p>
+<ul>
+<li><strong>4 份葫芦瓤</strong>可以合成一块<strong>葫芦瓤块</strong>，从高处落在上面只受两成摔落伤害。</li>
+<li>一个<strong>金葫芦</strong>放入合成格可取出 <strong>4 份金葫芦瓤</strong>，这是金葫芦瓤的唯一来源。金葫芦瓤与金胡萝卜一样是高级食物；<strong>4 份金葫芦瓤</strong>可以合成<strong>金葫芦瓤块</strong>，也可以拆回。金葫芦瓤用于在铁砧上修补镇妖葫芦，金葫芦瓤块用于扩建乾坤葫芦内的小岛。金葫芦的获取方式见<a href="#swallows">葫芦鸟屋与燕子</a>。</li>
+</ul>
+<h3>种子来源</h3>
+<ul>
+<li><strong>野生葫芦</strong>：在丛林、竹林和热带草原的草地上生成，有的挂着小青葫芦（葫芦原产于非洲热带草原）。破坏可得种子，用剪刀或精准采集可以整丛取下作为装饰。</li>
+<li>破坏原版藤蔓时有小概率掉落。</li>
+<li>向流浪商人购买，价格为 1 绿宝石。</li>
+<li>丛林神庙和村庄的箱子中有概率出现。</li>
+<li>住在葫芦鸟屋里的燕子早上出窝时有概率丢下。</li>
+</ul>
+<p>以上每一种来源都可以在配置文件中单独开关。</p>
+</section>
+
+<section class="card">
+<h2 id="dried">干葫芦</h2>
+<h3>烟熏</h3>
+<p>现实中的葫芦需要在阴凉通风处放置数月，待瓤和籽干透、外壳变硬后才能使用。模组中将这一过程简化为烟熏：把葫芦放入烟熏炉或营火得到<strong>干葫芦</strong>，小葫芦则变成<strong>小干葫芦</strong>。</p>
+<h3>摆放</h3>
+<p>各种葫芦都可以直接摆在地上，并可朝四个方向放置，是圆润的立体模型，适合摆在桌上、窗台或墙角。</p>
+<h3>染色</h3>
+<p>干葫芦和小干葫芦可以与任意一种染料合成，染成原版的 16 种颜色，并且可以重新换色。民间有在葫芦上彩绘、烙画的传统手艺。</p>
+<h3>葫芦灯</h3>
+<figure><img src="images/calabash_lanterns.webp" alt="葫芦灯" loading="lazy"></figure>
+<p>干葫芦与火把合成<strong>葫芦灯</strong>，小干葫芦与火把合成<strong>小葫芦灯</strong>。</p>
+<p>现实中的葫芦灯是在干葫芦外壳上镂刻花纹，点灯后光从缝隙中透出。模组中的葫芦灯灯身带有透光的纹缝，亮度分别为 15 和 12，可以放在地上，也可以<strong>倒挂</strong>在方块下方。灯的颜色继承所用的干葫芦，之后也能用染料换色。</p>
+<h3>干竹与竹架</h3>
+<p>把竹子放入烟熏炉或营火可得到<strong>干竹</strong>。干竹可以像锁链一样朝三个方向摆放，同一格内最多交叉放置三根，交叉处有麻绳绑扎。用干竹搭成的竹架可供葫芦藤攀爬。</p>
+</section>
+
+<section class="card">
+<h2 id="flask">葫芦药瓶</h2>
+<figure><img src="images/calabash_flask.png" alt="葫芦药瓶" loading="lazy"></figure>
+<p>古代郎中走街串巷时，腰间常挂着药葫芦。葫芦密封性好、不易破碎、轻便耐用，是天然的药瓶。</p>
+<h3>制作</h3>
+<p>任意颜色的<strong>干葫芦 + 木按钮（作瓶塞）+ 线</strong>合成<strong>葫芦药瓶</strong>。药瓶的颜色取自所用的干葫芦，之后也可以用染料换色，瓶内的药水不受影响。</p>
+<h3>容量</h3>
+<p>一个葫芦药瓶可以装 <strong>16 份</strong>同一种药水，每喝一口减少一份，物品栏中的余量条显示药水的颜色。</p>
+<ul>
+<li><strong>装水</strong>：对着水源使用，装满 16 份水。</li>
+<li><strong>装奶</strong>：对着牛、哞菇或山羊使用，装满 16 份奶；喝一口与喝一桶牛奶效果相同，清除所有状态效果。</li>
+<li><strong>补充</strong>：在物品栏中拿着同种药水点击药瓶，可以倒入一份。</li>
+<li><strong>其他模组的饮品</strong>：也可以装进药瓶。整合包作者可以通过物品标签 <code>calabash:flask_drinks</code> 添加更多饮品。</li>
+</ul>
+<h3>酿造</h3>
+<p>把装有水或药水的葫芦药瓶放入<strong>酿造台</strong>原本放玻璃瓶的位置，按原版配方加入材料，<strong>整瓶药水会一起酿造</strong>成新的药水，延长时间、提升等级、转换效果均可，一次就是 16 口。</p>
+</section>
+
+<section class="card">
+<h2 id="talisman">画符台</h2>
+<figure><img src="images/talisman_desk.png" alt="画符台" loading="lazy"></figure>
+<p>在神话传说中，普通的葫芦要经过画符施法才能成为法宝。模组中的三件葫芦法宝（<strong>收妖葫芦</strong>、<strong>镇妖葫芦</strong>、<strong>乾坤葫芦</strong>）都需要在<strong>画符台</strong>上画符制作。</p>
+<h3>制作画符台</h3>
+<p>上排放置纸、墨囊、纸，下方用木板摆成桌子形状，即可合成画符台，开局就能做。</p>
+<h3>画符方法</h3>
+<p>打开画符台，左侧三个格子分别放入<strong>指定材料、墨囊、干葫芦</strong>，中间是画布，右上角是参考符样。</p>
+<ol>
+<li>放入的指定材料决定要制作的法宝，右上角显示对应的符样。</li>
+<li>按照符样，在画布上<strong>按住左键涂墨</strong>，右键擦除，“重绘”按钮可以清空画布。</li>
+<li>符的位置和大小不限，只要每一笔都画到、形状大体相同即可。画对后墨迹<strong>变为金色</strong>，法宝出现在右侧的成品框中。</li>
+<li>与工作台相同，取走成品时才会消耗材料、墨囊和干葫芦各一份。</li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>法宝</th><th>指定材料</th><th>要画的符</th><th>使用的葫芦</th></tr>
+<tr><td><strong>收妖葫芦</strong></td><td>末影珍珠</td><td><strong>漩涡</strong>：由外向内卷</td><td>小干葫芦</td></tr>
+<tr><td><strong>镇妖葫芦</strong></td><td>末影之眼</td><td><strong>天雷</strong>：一道折线闪电</td><td>干葫芦</td></tr>
+<tr><td><strong>乾坤葫芦</strong></td><td>指南针（罗盘定乾坤）</td><td><strong>回</strong>：大方框套小方框</td><td>干葫芦</td></tr>
+</table></div>
+<p>法宝的颜色取自画符时所用的干葫芦，之后三件法宝都可以用染料换色。</p>
+</section>
+
+<section class="card">
+<h2 id="sealing">收妖葫芦</h2>
+<p>《西游记》平顶山一难中，银角大王手持紫金红葫芦，叫一声名字，孙悟空应声便被吸了进去。<strong>收妖葫芦</strong>的设定来源于此。</p>
+<h3>用法</h3>
+<ul>
+<li><strong>对着生物使用</strong>：把生物收进葫芦。</li>
+<li><strong>对着方块使用</strong>：把生物在该位置放出。</li>
+</ul>
+<p>收进去的生物会被完整保存，包括血量、名字、村民的交易、宠物的主人等。装有生物的葫芦带有附魔光效，物品提示中显示里面的生物和剩余血量。收妖葫芦可以用来搬运村民、转移牲畜和携带宠物，也能收燕子。</p>
+<h3>规则</h3>
+<ul>
+<li>一个葫芦只能装一只生物。</li>
+<li><strong>敌对生物</strong>需要先打到四分之一血量以下才能收进去；友好生物可以直接收。</li>
+<li><strong>玩家和首领</strong>（末影龙、凋灵、监守者、远古守卫者等）无法收取。</li>
+<li>其他玩家的宠物默认无法收取，服务器可以在配置中开启。</li>
+</ul>
+<h3>叫名字</h3>
+<p>用铁砧给收妖葫芦命名为与目标生物<strong>完全相同的名字</strong>，再对着该生物使用，无论剩余血量多少都会被直接收走，对应原著中“叫你一声，你敢答应吗”的情节。</p>
+</section>
+
+<section class="card">
+<h2 id="quelling">镇妖葫芦</h2>
+<figure><img src="images/demon_quelling_calabash.gif" alt="镇妖葫芦" loading="lazy"></figure>
+<p>收妖葫芦负责收妖，<strong>镇妖葫芦</strong>则把妖物压在葫芦之下。葫芦腰间系着红绳，表面刻有天雷纹。</p>
+<h3>用法</h3>
+<p>右键掷出后，镇妖葫芦会像末影之眼一样飞向 32 格内最近的敌对生物，悬停在其头顶，然后<strong>变成一只五格高的巨大葫芦</strong>砸下。</p>
+<ul>
+<li>主目标受到 16 点伤害，周围 3.5 格内的其他敌对生物受到 8 点伤害并被击退。</li>
+<li>只伤害敌对生物，不会误伤动物、村民和队友。</li>
+<li>砸下后，葫芦落在原地等待拾取；附有<strong>忠诚</strong>附魔时会像三叉戟一样自动飞回。</li>
+<li>掷出后有 15 秒冷却，耐久为 64，可以附魔忠诚、耐久和经验修补，也可以在铁砧上用<strong>金葫芦瓤</strong>修补。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="realm">乾坤葫芦</h2>
+<p><strong>乾坤葫芦</strong>取材于壶公“壶中天地”的故事，是一个可以随身携带的空间。</p>
+<h3>进入</h3>
+<p>把乾坤葫芦放在地上，它会从小葫芦长成一人多高的大葫芦，<strong>右键即可进入</strong>。</p>
+<p>内部是一片虚空，中间悬浮着一座 <strong>9×9</strong> 的小岛，整座岛由<strong>葫芦瓤块</strong>构成，中央是发光的<strong>葫芦口</strong>，上空悬挂着方形的葫芦口，随外界的昼夜明暗变化。玩家可以在岛上建造、种植、放置箱子，但不能在小岛范围以外建造。</p>
+<h3>离开</h3>
+<ul>
+<li><strong>右键葫芦口</strong>，回到外面的葫芦旁边。</li>
+<li>从<strong>岛边跳下</strong>，不会受到伤害，直接回到外面。</li>
+</ul>
+<h3>携带</h3>
+<p>把葫芦挖下后，它会记住内部的空间。换一个地方重新放下再进入，仍是原来的小岛，箱子里的物品保持不变。每制作一只新的乾坤葫芦，就对应一座新的小岛。</p>
+<h3>扩建</h3>
+<p>拿着<strong>金葫芦瓤块</strong>右键葫芦口，可以把小岛四周各扩大一圈。第 1 次扩建需要 1 块，第 2 次需要 2 块，以此类推，可以分多次放入，最多扩建 12 次，小岛从 9×9 扩大到 <strong>33×33</strong>。</p>
+<h3>安全性</h3>
+<ul>
+<li>乾坤葫芦不受爆炸影响，不能被活塞推动，凋灵和末影龙也无法破坏；玩家可以将其挖下。</li>
+<li>有玩家在内部时葫芦被挖走，内部的玩家会被移出，落在葫芦原来的位置。</li>
+<li>乾坤葫芦内部不能再放置乾坤葫芦。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="hulusi">葫芦丝</h2>
+<p><strong>葫芦丝</strong>是云南傣族等民族的传统乐器，以一只葫芦作气室，插上竹管吹奏，音色柔美婉转。</p>
+<p><strong>一个小干葫芦与三根干竹</strong>合成葫芦丝，颜色取自所用的小干葫芦。葫芦丝用于指挥葫芦傀儡：</p>
+<ul>
+<li><strong>召集葫芦傀儡</strong>：右键吹奏，32 格内属于自己的葫芦傀儡会停下工作，跟随玩家一分钟。跟随途中再吹奏一次，傀儡会把家设在吹奏时所站的位置，可以用这种方式把傀儡带到新的农场。</li>
+<li><strong>指定存放的箱子</strong>：拿着葫芦丝潜行右键箱子、木桶或潜影盒，出现绿色星星粒子即标记为“优先存放”（大箱子两半一起标记；再次点击取消标记，出现烟雾粒子）。傀儡存放收获时，活动范围内有已标记且未装满的箱子时优先放入。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="puppet">葫芦傀儡</h2>
+<figure><img src="images/calabash_puppet.gif" alt="葫芦傀儡" loading="lazy"></figure>
+<p><strong>葫芦傀儡</strong>是模组原创的生物：稻草扎成的身体和四肢，麻布缝成的脸上有十字针脚的眼睛，透出琥珀色的微光，头上戴着一顶耷拉下来的<strong>葫芦帽</strong>。</p>
+<h3>唤醒</h3>
+<p>与原版用雕刻南瓜唤醒雪傀儡、铁傀儡的方式相同：</p>
+<blockquote>最下方放<strong>干草块</strong> → 上面放<strong>雕刻南瓜</strong>（或南瓜灯） → 最上方放一个<strong>干葫芦</strong></blockquote>
+<p>放下干葫芦后，三个方块变成一只葫芦傀儡。帽子的颜色取自所用的干葫芦，共 16 种颜色。干草块所在的位置是傀儡的“家”，平时它在家附近活动。</p>
+<p>葫芦傀儡<strong>不参与战斗</strong>，用于在村庄以外承担自动化的农活。</p>
+<h3>职业：主手定职业，副手定范围</h3>
+<p>拿着工具右键傀儡，工具会交到傀儡的<strong>主手</strong>，决定其职业。<strong>副手为空</strong>时，执行该职业的全部工作；<strong>副手放一个样品</strong>（一块原木、一块石头、一颗种子等）时，只处理这一种。牧童所需的饲料放在家附近的箱子中，傀儡会自行取用。潜行空手右键傀儡，它会归还工具、材料和身上的收获。拿一个干葫芦（原色或染色）右键傀儡可以更换帽子，换下的旧帽子会归还给玩家。</p>
+<div class="table-wrap"><table>
+<tr><th>职业</th><th>主手</th><th>副手</th><th>工作内容</th></tr>
+<tr><td><strong>园丁</strong></td><td>锄</td><td>空，或一种作物</td><td>收割家附近成熟的作物并补种，也收取茎上结的西瓜、南瓜和藤上的熟葫芦；竹子、甘蔗、仙人掌保留最底下一格</td></tr>
+<tr><td><strong>牧童</strong></td><td>拴绳</td><td>空，或 1 个饲料</td><td>喂附近的动物使其繁殖（指定饲料时只用这一种），数量达到上限（默认 12 只）后停止；饲料从背包和家附近的箱子中取用，用完后停止</td></tr>
+<tr><td><strong>伐木工</strong></td><td>斧</td><td>空，或一种原木</td><td>从下往上逐段砍倒附近的天然树木（指定原木时只砍这一种），在树根处补种树苗，每砍完一棵歇两三秒；安装一键砍树类模组时会整棵砍倒；不会拆除玩家建造的木屋</td></tr>
+<tr><td><strong>矿工</strong></td><td>镐</td><td>空、一种方块，或一把锹</td><td>从家旁边挖阶梯矿道：先往下挖 10 级台阶（3 格高，自己走得上来），再在底部挖矿室，一圈圈往外扩到工作范围边上；墙上露出的矿石顺手挖掉（指定方块时改挖这种方块）；副手放锹时用锹挖土、沙子、沙砾</td></tr>
+<tr><td><strong>平整工</strong></td><td>锹</td><td>空、一种方块，或一把镐</td><td>把家周围高出地面的天然方块逐层铲平，铲子能挖的都挖，顶上的花顺手清掉；指定方块（如沙子）时只铲这一种；副手放镐时连石头一起挖；不破坏玩家的建筑和树木，挨着水、岩浆的方块不挖</td></tr>
+<tr><td><strong>渔夫</strong></td><td>钓鱼竿</td><td>空</td><td>走到附近水边钓鱼，每隔半分钟到一分钟钓上一件物品</td></tr>
+<tr><td><strong>牧羊人</strong></td><td>剪刀</td><td>空，或一块羊毛或一种染料</td><td>剪家附近长好毛的羊（指定羊毛或染料时只剪这种颜色），羊毛收入背包</td></tr>
+<tr><td><strong>药童</strong></td><td>葫芦药瓶</td><td>空</td><td>主人缺少该药效或药效即将结束时，走过去喂一口；装的是治疗药水时，还会为受伤的主人和其他傀儡治疗</td></tr>
+</table></div>
+<p><strong>矿工会给矿道插火把</strong>：火把从家附近的箱子里拿（一次拿 16 个，留在背包里），插在矿道里黑的地方；箱子里没有火把就不插。碰到水、岩浆或玩家放的方块挖不下去时，矿工会换个方向重新开阶梯。</p>
+<p>傀儡会自行打开栅栏门和木门，进出后随手关上；没有门的围栏，牧童和牧羊人也可以隔着栅栏喂食、剪毛。收获先存放在傀儡身上，再放入家附近的箱子或木桶（放东西时会打开箱子）。挖掘速度取决于工具材质，从木质（最慢）到下界合金（最快），每挖完一块停一秒，不会比玩家挖得快；效率、时运、精准采集、耐久等附魔均有效，工具会正常磨损。给予的材料无法使用时，傀儡会冒出烟雾并发出“咔哒”声表示拒绝。</p>
+<p>闲逛中的傀儡不会下水游走，住在小岛上的傀儡会一直待在岛上；有活要干时仍会过水。</p>
+<p>药童职业把葫芦药瓶与葫芦傀儡联系起来：装入夜视药水可以持续提供夜视效果，装入治疗药水则可以为主人治疗。</p>
+</section>
+
+<section class="card">
+<h2 id="swallows">葫芦鸟屋与燕子</h2>
+<figure><img src="images/swallows_on_bamboo.webp" alt="落在干竹架上的燕子" loading="lazy"></figure>
+<p>北美有把掏空的干葫芦挂在高杆上招引紫崖燕筑巢的习俗；韩国民间故事《兴夫传》中，屋檐下的燕子衔来一颗葫芦种子，结出的葫芦里装满了金银。模组中的燕子取材于这两种燕科鸟类：像家燕一样在村庄房屋的屋檐下衔泥筑窝，也像紫崖燕一样住进人挂起的葫芦屋。</p>
+<h3>葫芦鸟屋</h3>
+<p>用<strong>剪刀右键摆放着的干葫芦</strong>（原色或染色），在上面开出巢洞，得到<strong>葫芦鸟屋</strong>。鸟屋可以倒挂在方块下方，也可以摆在栅栏、石墙、干竹等杆子顶上，最多住一对燕子。</p>
+<h3>泥燕窝与燕子</h3>
+<ul>
+<li><strong>泥燕窝</strong>只在村庄中生成，粘在房屋屋檐外侧的墙上，每个窝里住一到两只燕子。</li>
+<li><strong>燕子</strong>白天在家附近飞行，天黑或下雨时回到窝中，天亮后再飞出。燕子不会自然生成，也不会在野外出现。</li>
+<li>燕子喜欢落在高处休息，附近有横放的<strong>干竹</strong>时大多落在干竹上，像电线上的燕子一样排成一排。</li>
+<li>燕子不能驯服，没有掉落物，可以用收妖葫芦收取；也有对应的刷怪蛋。</li>
+<li>用<strong>精准采集</strong>破坏泥燕窝或鸟屋，里面的燕子会跟着一起搬家。</li>
+</ul>
+<h3>繁殖与找家</h3>
+<ul>
+<li>住满一对燕子的泥燕窝或鸟屋，在早上燕子出窝时有 1/4 的概率多飞出一只<strong>幼燕</strong>。幼燕体型为成年燕子的一半，在出生的窝附近活动，一个游戏日后长大。</li>
+<li>成年后没有家的燕子会在 24 格内寻找有空位的鸟屋或泥燕窝入住。<strong>燕子不会自己筑新窝</strong>，想留住它们就挂上葫芦鸟屋；找不到家的燕子在附近游荡，不会消失。</li>
+<li>附近 32 格内没有家的燕子达到 3 只时不再繁殖。</li>
+</ul>
+<h3>鸟屋的种子</h3>
+<p>住在葫芦鸟屋里的燕子早上出窝时，有 1/2 的概率丢下一颗种子：</p>
+<div class="table-wrap"><table>
+<tr><th>种子</th><th>概率</th></tr>
+<tr><td>小麦种子</td><td>40%</td></tr>
+<tr><td>甜菜种子</td><td>18%</td></tr>
+<tr><td>南瓜种子</td><td>14%</td></tr>
+<tr><td>西瓜种子</td><td>14%</td></tr>
+<tr><td>葫芦种子</td><td>10%</td></tr>
+<tr><td><strong>神秘的葫芦种子</strong></td><td>4%</td></tr>
+</table></div>
+<p>泥燕窝里的燕子不丢种子。葫芦种子和神秘的葫芦种子可以通过配置项 <code>seedsFromSwallows</code>（位于 <code>[seeds]</code> 下）关闭。</p>
+<h3>神秘的葫芦种子与金葫芦</h3>
+<ul>
+<li><strong>神秘的葫芦种子</strong>的种植方式与葫芦种子相同，种出的整株藤蔓都带有“金”的标记；破坏这株葫芦茎会掉落神秘的葫芦种子。</li>
+<li>这株藤蔓每次坐果时有 1/4 的概率结出<strong>金果</strong>。金果从小青果阶段起就呈金色，成熟后周围会出现金色闪光粒子。</li>
+<li>成熟的金果摘下得到<strong>金葫芦</strong>，可以像葫芦一样摆放，合成 4 份金葫芦瓤。</li>
+<li>未成熟的金果用剪刀剪下得到<strong>小金葫芦</strong>，可以食用，恢复 12 点饥饿值，饱和度很高。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="items">物品一览</h2>
+<div class="table-wrap"><table>
+<tr><th>类别</th><th>内容</th></tr>
+<tr><td>作物</td><td>葫芦种子、神秘的葫芦种子、葫芦藤、野生葫芦</td></tr>
+<tr><td>食物与材料</td><td>葫芦、小葫芦、金葫芦、小金葫芦、干葫芦、小干葫芦、葫芦瓤、烤葫芦瓤、金葫芦瓤、干竹</td></tr>
+<tr><td>方块</td><td>葫芦瓤块、金葫芦瓤块、画符台、泥燕窝</td></tr>
+<tr><td>装饰</td><td>葫芦摆件（16 色）、葫芦灯与小葫芦灯（16 色，可倒挂）、葫芦鸟屋（17 色）、干竹架</td></tr>
+<tr><td>器物</td><td>葫芦药瓶、葫芦丝</td></tr>
+<tr><td>法宝</td><td>收妖葫芦、镇妖葫芦、乾坤葫芦（均可染色）</td></tr>
+<tr><td>生物</td><td>葫芦傀儡、燕子</td></tr>
+</table></div>
+<p>葫芦类物品拿在手中时显示为立体模型：葫芦竖着托在手上，药瓶带瓶塞和绳子，收妖葫芦有红色瓶塞和紫色绳结。</p>
+</section>
+
+<section class="card">
+<h2 id="versions">支持版本</h2>
+<div class="table-wrap"><table>
+<tr><th>Minecraft 版本</th><th>加载器</th></tr>
+<tr><td>1.20、1.20.1</td><td>Fabric、Forge</td></tr>
+<tr><td>1.20.6</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>1.21.1</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>1.21.11</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>26.1、26.1.1、26.1.2</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>26.2</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>26.3</td><td>NeoForge、Fabric、Forge</td></tr>
+</table></div>
+<p>Fabric 版需要安装 Fabric API；NeoForge 版和 Forge 版无需其他前置模组。</p>
+<p>语言：英文、简体中文、繁体中文、日文。</p>
+</section>
+
+<section class="card">
+<h2 id="modpacks">整合包</h2>
+<p>欢迎把葫芦神话加入你的整合包，无需询问！附上模组页面链接更好，但不强求。</p>
+<p>请不要把模组文件转载到其他网站，分享时请附上模组页面的链接。</p>
+</section>
+
+<p class="outro">从一颗种子开始，看藤蔓爬上墙、开花、由青转黄。把它烤干、染色、点灯、装满药水、画成法宝、挂起来招燕子，最后唤醒一个戴着葫芦帽的小帮手替你照看农田。<br><strong>葫芦里卖的什么药？种一颗就知道了。</strong></p>
+
+</main>
+</div>
+<footer>葫芦神话保留所有权利。欢迎加入整合包，请勿转载模组文件。</footer>
+<script>
+// keep the current section when switching language
+document.querySelectorAll('.langs a').forEach(a=>{
+  a.addEventListener('click',()=>{ if(location.hash) a.href=a.getAttribute('href').split('#')[0]+location.hash; });
+});
+// highlight the section in view
+const links=[...document.querySelectorAll('.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));
+  const l=map.get(e.target.id); if(l) l.classList.add('active');}})},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('h2[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>

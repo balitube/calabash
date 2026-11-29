@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calabash Wiki</title>
+<link rel="icon" href="images/golden_calabash.png">
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="zh-Hans" href="zh-hans.html">
+<link rel="alternate" hreflang="zh-Hant" href="zh-hant.html">
+<link rel="alternate" hreflang="ja" href="ja.html">
+<style>
+:root{
+  --bg:#f3f4f5; --surface:#ffffff; --surface-2:#eceef0; --text:#24272b; --muted:#646a71;
+  --border:#dcdfe3; --accent:#4f7a2a; --accent-2:#b8860b; --cord:#b3322b; --link:#3d6b1d;
+  --code-bg:#e8eaed; --shadow:0 1px 2px rgba(20,25,30,.05),0 4px 16px rgba(20,25,30,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181a; --surface:#1f2224; --surface-2:#282b2e; --text:#e6e8ea; --muted:#9ea3a8;
+    --border:#363a3e; --accent:#9cc56a; --accent-2:#e2b54a; --cord:#e0675e; --link:#a9d277;
+    --code-bg:#2c3033; --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181a; --surface:#1f2224; --surface-2:#282b2e; --text:#e6e8ea; --muted:#9ea3a8;
+  --border:#363a3e; --accent:#9cc56a; --accent-2:#e2b54a; --cord:#e0675e; --link:#a9d277;
+  --code-bg:#2c3033; --shadow:none;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+@media (max-width:600px){html{scroll-padding-top:112px}}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.7 system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans","Microsoft YaHei","Noto Sans CJK SC",sans-serif;}
+a{color:var(--link)}
+img{max-width:100%;height:auto}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font-size:.92em}
+.topbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:8px;margin-right:auto}
+.brand-icon{width:24px;height:24px;image-rendering:pixelated;display:block}
+.langs{display:flex;gap:4px;flex-wrap:wrap}
+.langs a{padding:4px 10px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:14px;border:1px solid transparent}
+.langs a:hover{color:var(--text);border-color:var(--border)}
+.langs a[aria-current="page"]{background:var(--accent);color:var(--bg);font-weight:600}
+.layout{max-width:1180px;margin:0 auto;padding:24px 16px 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+@media (min-width:980px){.layout{grid-template-columns:240px minmax(0,1fr)}}
+.toc{font-size:14px}
+.toc ul{list-style:disc;margin:0;padding:0 0 0 1.2em}
+.toc li{padding:3px 0}
+.toc li::marker{color:var(--muted)}
+.toc li:has(a.active)::marker{color:var(--accent)}
+.toc li a{color:var(--muted);text-decoration:none}
+.toc li a:hover,.toc li a.active{color:var(--text)}
+.toc li a.active{font-weight:600}
+.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px}
+@media (min-width:980px){.toc-inner{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}}
+.toc details summary{cursor:pointer;font-weight:600;padding:8px 0}
+@media (min-width:980px){.toc details summary{display:none}}
+@media (max-width:979px){.toc h2{display:none}.toc{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:4px 16px 10px}}
+main{min-width:0}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow);
+  display:grid;gap:16px;margin-bottom:24px}
+.hero img{border-radius:10px;display:block;width:100%;max-width:720px}
+.hero p.tagline{font-size:1.15rem;margin:0;color:var(--muted)}
+h1{font-size:2rem;line-height:1.2;margin:0}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 24px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
+h2{font-size:1.5rem;line-height:1.3;margin:20px 0 8px;padding-bottom:8px;border-bottom:2px solid var(--surface-2)}
+h3{font-size:1.12rem;margin:22px 0 6px;color:var(--accent)}
+figure{margin:12px 0}
+figure img{border-radius:10px;border:1px solid var(--border);display:block}
+blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--accent-2);background:var(--surface-2);border-radius:0 8px 8px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+td:first-child{white-space:nowrap}
+.outro{text-align:center;color:var(--muted);font-size:1.05rem;padding:8px 8px 0}
+footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center;padding:20px 16px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="#top"><img class="brand-icon" src="images/golden_calabash.png" alt="" width="24" height="24">Calabash Wiki</a>
+<nav class="langs" aria-label="Language"><a href="index.html" hreflang="en" lang="en">English</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="ja.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav>
+</div></header>
+<div class="layout" id="top">
+<aside class="toc"><div class="toc-inner"><details open><summary>目次</summary>
+<h2>目次</h2>
+<ul>
+<li><a href="#why">はじめに</a></li>
+<li><a href="#growing">ひょうたんを育てる</a></li>
+<li><a href="#dried">乾燥ひょうたん</a></li>
+<li><a href="#flask">ひょうたんの水筒</a></li>
+<li><a href="#talisman">護符の机</a></li>
+<li><a href="#sealing">封魔のひょうたん</a></li>
+<li><a href="#quelling">鎮魔のひょうたん</a></li>
+<li><a href="#realm">乾坤のひょうたん</a></li>
+<li><a href="#hulusi">フルス</a></li>
+<li><a href="#puppet">ひょうたん傀儡</a></li>
+<li><a href="#swallows">ひょうたんの巣箱とツバメ</a></li>
+<li><a href="#items">アイテム一覧</a></li>
+<li><a href="#versions">対応バージョン</a></li>
+<li><a href="#modpacks">Modpack について</a></li>
+</ul></details></div></aside>
+<main>
+<div class="hero">
+<img src="images/logo.png" alt="Calabash ロゴ">
+<h1>Calabash（ひょうたん）</h1>
+<p class="tagline">ひょうたんを植えて、世界各地のひょうたんにまつわる物語を Minecraft で体験しよう。</p>
+</div>
+
+<section class="card">
+<h2 id="why">はじめに</h2>
+<figure><img src="images/calabash_trellis.webp" alt="ひょうたん棚" loading="lazy"></figure>
+<p>Calabash は作物のひょうたんを入り口に、世界各地のひょうたんにまつわる暮らしと物語を Minecraft に持ち込む Mod です。現在の内容は、中国の神話や武侠ものに出てくる薬のひょうたん・妖怪を吸い込むひょうたん・鎮魔のひょうたん・中に一つの世界が広がる乾坤のひょうたん、北米でムラサキツバメを呼ぶために高い竿に吊るすひょうたんの巣箱、そして燕がひょうたんの種を運んでくる韓国の昔話『興夫伝』を参考にしています。畑の世話をするひょうたん傀儡もいます。</p>
+<p>ひょうたんは人類が最も古くから育ててきた作物のひとつです。アフリカで生まれ、初期の農耕民とともにアジアやアメリカ大陸へ広まりました。中国・浙江省の遺跡からは約 7,000 年前のひょうたんの種が見つかっています。土器が普及する前は、乾かしたひょうたんがそのまま水筒や器、ひしゃくとして使われていました。</p>
+<p>世界のどこでも、ひょうたんは「ものを入れる」器の象徴です。ときには入るはずのないものまで入ります。</p>
+<h3>中国</h3>
+<ul>
+<li><strong>壺中の天。</strong>薬売りの老人が店先にひょうたんを吊るし、毎晩その中に飛び込んでいたという古い話があります。中は立派な御殿でした。以来、医者はひょうたんを看板にしてきました。</li>
+<li><strong>妖怪を吸い込むひょうたん。</strong>『西遊記』の銀角大王は、名前を呼ばれて返事をした者を吸い込むひょうたんを持っています。</li>
+<li><strong>縁起物。</strong>「葫蘆（フールー）」は「福禄（フールー）」と同じ響きで、種の多いつるは子孫繁栄を表します。</li>
+</ul>
+<h3>韓国</h3>
+<ul>
+<li><strong>『興夫伝（フンブジョン）』。</strong>朝鮮王朝後期のパンソリ小説です。心優しいフンブが脚の折れたツバメを助けると、ツバメはひょうたんの種を運んできて、実ったひょうたんを割ると財宝があふれ出します。欲深い兄ノルブがわざとツバメの脚を折ると、彼のひょうたんからは災いばかりが出てきます。ひょうたんを挽く場面の歌『パクタリョン』は今もパンソリの名場面です。</li>
+<li><strong>朴赫居世。</strong>『三国史記』『三国遺事』によると、新羅の始祖はひょうたんのような形の卵から生まれ、韓国語でひょうたんを意味する「박（パク）」から「朴」を姓としました。</li>
+<li><strong>瓠公。</strong>同じく『三国史記』に登場する新羅初期の重臣で、腰にひょうたんを下げて海を渡ってきたことから「瓠公」と呼ばれたと伝わります。</li>
+</ul>
+<h3>北米</h3>
+<ul>
+<li><strong>ムラサキツバメのひょうたん巣箱。</strong>チョクトー族やチカソー族など南東部の先住民は、枝を払った若木にくり抜いたひょうたんを吊るしてムラサキツバメを呼び、カラスを畑から追い払ってもらいました。18 世紀の博物学者ケイツビーや、19 世紀初めのウィルソン『アメリカ鳥類学』にも記録があります。今では東部のムラサキツバメはほぼすべて人が用意した巣箱で子育てをしています。</li>
+<li><strong>ひょうたんのラトル。</strong>チェロキー族をはじめ多くの部族が、種や小石を入れたひょうたんのラトルを儀式や踊りに使います。</li>
+</ul>
+<p>この Mod は一粒の種から始めて、こうしたひょうたんの暮らしと伝説を少しずつゲームに持ち込みます。</p>
+</section>
+
+<section class="card">
+<h2 id="growing">ひょうたんを育てる</h2>
+<h3>育ち方</h3>
+<p>本物のひょうたんのつるは、フェンスや支柱、棚など、つかめるものなら何でも登ります。農家は頭上に棚を組み、実が上から垂れ下がるようにします。この Mod でも同じです。</p>
+<ol>
+<li><strong>植える：</strong>ひょうたんの種を耕地に植えると茎が育ちます。成長段階は 8 つです。</li>
+<li><strong>壁を登る：</strong>茎が育ちきると、<strong>隣の壁</strong>に沿ってつるを伸ばし始めます。畑の横に壁を用意しておきましょう。</li>
+<li><strong>さらに登る：</strong>1 ブロックずつ、最大 8 ブロックまで伸びます。4 ブロックを超えると少し遅くなります。骨粉も使えます。</li>
+<li><strong>支柱も登る：</strong>フェンス、塀、鉄格子、鎖、竹、避雷針、エンドロッドにも巻きつくように登ります。</li>
+<li><strong>天井を這う：</strong>上に何かがあると、つるは向きを変えて天井に沿って横に伸び、実が垂れ下がります。これぞひょうたん棚。天井はブロックの底面でも、横向きに置いたフェンスや竹でも構いません。</li>
+<li><strong>別のつるとつながる：</strong>つるの先が別のひょうたんのつるに届くと大きな葉になり、実をつけられるようになります（骨粉も有効）。棚の端で止まった先端は若いつるのままです。</li>
+</ol>
+<blockquote>ひょうたんは日なたが好き。つるが伸びるには明るさ 9 以上が必要です。</blockquote>
+<h3>花と実</h3>
+<p>つるの各節は <strong>葉 → 白い花 → 小さな青い実 → 中 → 大 → 黄色く熟したひょうたん</strong> と育ちます。</p>
+<p>実が混み合うことはありません。1 株のひょうたんは奇数節か偶数節のどちらかにしか実をつけないので、隣り合う節が同時に花を咲かせることはありません。根元や途中でつるを壊すと、天井部分も含めてその上がすべて落ちます。</p>
+<h3>収穫</h3>
+<div class="table-wrap"><table>
+<tr><th>方法</th><th>手に入るもの</th></tr>
+<tr><td>熟したひょうたんを素手で右クリック</td><td><strong>ひょうたん</strong>。つるは残り、また実をつけます</td></tr>
+<tr><td>青い実にハサミを使う</td><td><strong>小さなひょうたん</strong>。つるは花の段階に戻ります</td></tr>
+<tr><td>つるを壊す</td><td>種。実があれば実も</td></tr>
+</table></div>
+<p>若いひょうたんは中国ではよく食べられる野菜で、ここでも小さなひょうたんは食べられます。</p>
+<h3>ひょうたんの果肉</h3>
+<p>小さなひょうたんをクラフトすると<strong>ひょうたんの果肉</strong>が <strong>4 個</strong>取れます。生でも食べられますが、かまど・燻製器・焚き火で焼くと<strong>焼いたひょうたんの果肉</strong>になり、ベイクドポテトと同じくらいお腹が膨れます。</p>
+<ul>
+<li><strong>果肉 4 個</strong>でふかふかの<strong>ひょうたんの果肉ブロック</strong>になります。上に落ちても落下ダメージは 2 割だけです。</li>
+<li><strong>金のひょうたん</strong>をクラフトすると<strong>金のひょうたんの果肉</strong>が <strong>4 個</strong>取れます。入手方法はこれだけで、金のニンジン並みの食べ物です。<strong>4 個</strong>で<strong>金のひょうたんの果肉ブロック</strong>になり、元に戻すこともできます。金の果肉は鎮魔のひょうたんの修理に、金のブロックは乾坤のひょうたんの島の拡張に使います。金のひょうたんはツバメから手に入ります（<a href="#swallows">ひょうたんの巣箱とツバメ</a>を参照）。</li>
+</ul>
+<h3>種の入手方法</h3>
+<ul>
+<li><strong>野生のひょうたん</strong>は<strong>ジャングル、竹林、サバンナ</strong>の草の上に生えています。ひょうたんの故郷は本当にアフリカのサバンナです。壊すと種が取れ、ハサミかシルクタッチで株ごと持ち帰って飾ることもできます。</li>
+<li>バニラのツタを壊すと低確率で出ます。</li>
+<li>行商人がエメラルド 1 個で売っています。</li>
+<li>ジャングルの寺院や村のチェストに入っていることがあります。</li>
+<li>ひょうたんの巣箱に住むツバメが、朝にときどき落としていきます。</li>
+</ul>
+<p>サーバー管理者は、これらの入手方法をそれぞれ設定でオン・オフできます。</p>
+</section>
+
+<section class="card">
+<h2 id="dried">乾燥ひょうたん</h2>
+<h3>乾燥</h3>
+<p>本物のひょうたんは乾くまでに何か月もかかりますが、ここでは燻すだけ。ひょうたんを燻製器か焚き火に入れると<strong>乾燥ひょうたん</strong>になります。小さなひょうたんは<strong>小さな乾燥ひょうたん</strong>になります。</p>
+<h3>飾る</h3>
+<p>どのひょうたんも地面に置けて、4 方向に向きを変えられます。丸い 3D モデルなので、テーブルや窓辺、部屋の隅に置くと映えます。</p>
+<h3>16 色</h3>
+<p>乾燥ひょうたんを好きな染料と一緒にクラフトすると色が付きます。何度でも塗り替えられます。中国では昔からひょうたんに絵を描いたり焼き絵を入れたりしてきました。虹色に並べてみましょう。</p>
+<h3>ひょうたんランタン</h3>
+<figure><img src="images/calabash_lanterns.webp" alt="ひょうたんランタン" loading="lazy"></figure>
+<p><strong>乾燥ひょうたん + 松明 = ひょうたんランタン</strong>（小さい方からは小さなひょうたんランタン）。</p>
+<p>本物のひょうたんランプは殻に模様が彫られていて、切れ目から光がこぼれます。このランタンも同じです。明るさは大きい方が 15、小さい方が 12。地面に置くことも、ランタンのように<strong>天井から吊るす</strong>こともできます。使ったひょうたんの色を引き継ぎ、あとから染め直せます。</p>
+<h3>乾燥した竹</h3>
+<p>竹を燻すと<strong>乾燥した竹</strong>になります。鎖のように 3 方向に置け、1 ブロックに最大 3 本を交差させて組めます。交差部分は縄で縛られています。竹の棚を組んでつるを登らせれば、それらしいひょうたん棚の完成です。</p>
+</section>
+
+<section class="card">
+<h2 id="flask">ひょうたんの水筒</h2>
+<figure><img src="images/calabash_flask.png" alt="ひょうたんの水筒" loading="lazy"></figure>
+<p>昔の中国では、旅の医者はいつも腰に薬ひょうたんを提げていました。しっかり密閉でき、割れにくく、軽い。まさに理想のポーション瓶です。</p>
+<h3>クラフト</h3>
+<p><strong>乾燥ひょうたん（何色でも）+ 木のボタン（栓）+ 糸 = ひょうたんの水筒</strong>。ひょうたんの色を引き継ぎ、中身はそのままで後から染め直せます。</p>
+<h3>1 本で 16 口</h3>
+<p>1 本の水筒に同じポーションを <strong>16 回分</strong>入れられます。1 口ごとに 1 回分減り、インベントリのバーにポーションの色が表示されます。</p>
+<ul>
+<li><strong>水：</strong>水源に使うと水が 16 回分入ります。</li>
+<li><strong>ミルク：</strong>ウシ、ムーシュルーム、ヤギに使うとミルクが 16 回分入ります。1 口ごとにミルクバケツと同じく効果が消えます。</li>
+<li><strong>継ぎ足し：</strong>インベントリで同じポーションを持って水筒をクリックすると 1 回分注げます。</li>
+<li><strong>他の Mod の飲み物：</strong>これも入れられます。Modpack 制作者はアイテムタグ <code>calabash:flask_drinks</code> で追加できます。</li>
+</ul>
+<h3>水筒ごと醸造</h3>
+<p>水かポーションの入った水筒を<strong>醸造台</strong>のガラス瓶の位置に置き、いつも通り醸造します。<strong>水筒の中身がまとめて醸造されます。</strong>延長も強化も別の効果への変化も可能。1 回で 16 口分です。</p>
+</section>
+
+<section class="card">
+<h2 id="talisman">護符の机</h2>
+<figure><img src="images/talisman_desk.png" alt="護符の机" loading="lazy"></figure>
+<p>昔話では、普通のひょうたんは誰かが護符を描いて初めて宝具になります。この Mod の 3 つの宝具（<strong>封魔のひょうたん</strong>、<strong>鎮魔のひょうたん</strong>、<strong>乾坤のひょうたん</strong>）は、どれも<strong>護符の机</strong>で自分で護符を描いて作ります。</p>
+<h3>机の作り方</h3>
+<p><strong>紙、イカスミ、板材</strong>：上段に紙・イカスミ・紙、下に板材を小さな机の形に並べます。序盤からすぐ作れます。</p>
+<h3>護符の描き方</h3>
+<p>机を開くと、左に <strong>鍵となるアイテム、イカスミ、乾燥ひょうたん</strong> の 3 つのスロットがあります。中央は古い紙のキャンバス、右上には描くべき護符が表示されます。</p>
+<ol>
+<li><strong>鍵となるアイテム</strong>で作る宝具が決まり、対応する護符が右上に表示されます。</li>
+<li>キャンバス上で<strong>左クリック長押しで描き</strong>、右クリックで消します。描き直しボタンで全部消せます。</li>
+<li>完璧でなくて大丈夫。位置や大きさは関係なく、すべての画があって形がだいたい合っていれば OK。正しく描けるとインクが<strong>金色に変わり</strong>、出力スロットに宝具が現れます。</li>
+<li>作業台と同じく、素材は完成品を取り出したときに消費されます。</li>
+</ol>
+<div class="table-wrap"><table>
+<tr><th>宝具</th><th>鍵のアイテム</th><th>護符</th><th>ひょうたん</th></tr>
+<tr><td><strong>封魔のひょうたん</strong></td><td>エンダーパール</td><td><strong>渦</strong>：内側へ巻く渦巻き</td><td>小さな乾燥ひょうたん</td></tr>
+<tr><td><strong>鎮魔のひょうたん</strong></td><td>エンダーアイ</td><td><strong>雷</strong>：ジグザグの稲妻</td><td>乾燥ひょうたん</td></tr>
+<tr><td><strong>乾坤のひょうたん</strong></td><td>コンパス</td><td><strong>回</strong>：四角の中に四角</td><td>乾燥ひょうたん</td></tr>
+</table></div>
+<p>宝具は使ったひょうたんと同じ色で出来上がり、3 つとも後から染め直せます。</p>
+</section>
+
+<section class="card">
+<h2 id="sealing">封魔のひょうたん</h2>
+<p><em>「名を呼ばれて、返事をするか？」</em>『西遊記』で銀角大王が孫悟空の名を呼び、悟空が返事をした瞬間、ひょうたんに吸い込まれてしまいます。<strong>封魔のひょうたん</strong>はこのひょうたんがモチーフです。</p>
+<h3>使い方</h3>
+<ul>
+<li><strong>モブに使う</strong>と吸い込みます。</li>
+<li><strong>ブロックに使う</strong>とそこに放します。</li>
+</ul>
+<p>体力、名前、村人の取引、ペットの飼い主など、モブの情報はすべて保たれます。中身入りのひょうたんはエンチャントのように光り、説明文に中身と残り体力が表示されます。村人の引っ越しや家畜の移動、ペットとの旅に便利です。ツバメも捕まえられます。</p>
+<h3>ルール</h3>
+<ul>
+<li>1 つのひょうたんにモブ 1 体まで。</li>
+<li><strong>敵対モブ</strong>は体力を 4 分の 1 以下に減らす必要があります。友好モブはそのまま入ります。</li>
+<li><strong>プレイヤーとボス</strong>（エンダードラゴン、ウィザー、ウォーデン、エルダーガーディアンなど）は捕まえられません。</li>
+<li>他人のペットは初期設定では捕まえられません。サーバー設定で許可できます。</li>
+</ul>
+<h3>名前を呼ぶ</h3>
+<p>金床で封魔のひょうたんの名前を対象のモブと<strong>まったく同じ名前</strong>に変えてから使うと、体力に関係なく吸い込みます。原作のとおり、名前を呼ばれて返事をしたのです。</p>
+</section>
+
+<section class="card">
+<h2 id="quelling">鎮魔のひょうたん</h2>
+<figure><img src="images/demon_quelling_calabash.gif" alt="鎮魔のひょうたん" loading="lazy"></figure>
+<p>封魔のひょうたんが妖怪を捕らえるなら、<strong>鎮魔のひょうたん</strong>は押しつぶします。腰に赤い紐を巻き、雷の護符が刻まれています。</p>
+<h3>使い方</h3>
+<p>右クリックで投げます。エンダーアイのように、32 ブロック以内で一番近い敵対モブへ自分から飛んでいき、頭上で止まります。そして<strong>高さ 5 ブロックの巨大ひょうたんに変わって</strong>叩きつけます。</p>
+<ul>
+<li>主な標的に 16 ダメージ。半径 3.5 ブロック以内の他の敵対モブには 8 ダメージとノックバック。</li>
+<li>傷つけるのは敵対モブだけ。動物、村人、チームメイトは安全です。</li>
+<li>落ちた場所に残るので拾いに行きます。<strong>忠誠</strong>が付いていればトライデントのように戻ってきます。</li>
+<li>クールダウン 15 秒、耐久値 64。忠誠・耐久力・修繕を付けられ、金床で<strong>金のひょうたんの果肉</strong>を使って修理できます。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="realm">乾坤のひょうたん</h2>
+<p>ひょうたんに飛び込んでいた薬売りを覚えていますか？<strong>乾坤のひょうたん</strong>は持ち運べる家です。</p>
+<h3>中に入る</h3>
+<p>地面に置くと、小さなひょうたんが背丈より大きなひょうたんに膨らみます。<strong>右クリックで中に入ります。</strong></p>
+<p>中は真っ暗な虚空で、<strong>9×9</strong> の島が浮かんでいます。島全体がふかふかの<strong>ひょうたんの果肉ブロック</strong>でできていて、中央には光る<strong>ひょうたんの口</strong>があります。頭上には四角いひょうたんの口があり、外の昼夜に合わせて明るさが変わります。家を建てても、畑を作っても、チェストを置いても自由。ただし島の外には建てられません。</p>
+<h3>外に出る</h3>
+<ul>
+<li><strong>ひょうたんの口を右クリック</strong>すると、外のひょうたんの横に戻ります。</li>
+<li>または<strong>島の端から飛び降りる</strong>だけ。死なずに外へ出られます。</li>
+</ul>
+<h3>家ごと持ち歩く</h3>
+<p>ひょうたんを壊しても中身は覚えています。別の場所に置いて入れば、チェストの中身もそのままの同じ島です。新しくクラフトした乾坤のひょうたんは、それぞれ新しい島になります。旅暮らしが好きな人にぴったりです。</p>
+<h3>島を広げる</h3>
+<p><strong>金のひょうたんの果肉ブロック</strong>を持ってひょうたんの口を右クリックすると、島が四方に 1 マスずつ広がります。1 回目は 1 個、2 回目は 2 個……と必要数が増え、何回かに分けて入れることもできます。最大 12 回で、9×9 から <strong>33×33</strong> まで広がります。</p>
+<h3>安全性</h3>
+<ul>
+<li>乾坤のひょうたんは爆発に耐え、ピストンで押されず、ウィザーやエンダードラゴンにも壊されません。プレイヤーは採掘できます。</li>
+<li>中にいる間に誰かがひょうたんを壊すと、元の場所に放り出されます。</li>
+<li>乾坤のひょうたんの中に乾坤のひょうたんは置けません。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="hulusi">フルス</h2>
+<p><strong>フルス（葫蘆絲）</strong>は雲南のタイ族などに伝わる伝統楽器で、ひょうたんの空気室に竹の管が何本か刺さっています。山あいの小川のような、柔らかく流れる音色です。</p>
+<p>レシピも本物に近く、<strong>小さな乾燥ひょうたん 1 個 + 乾燥した竹 3 本</strong>。ひょうたんの色を引き継ぎます。</p>
+<p>フルスはひょうたん傀儡に指示を出す道具です。</p>
+<ul>
+<li><strong>傀儡を呼ぶ：</strong>右クリックで吹きます。32 ブロック以内の自分の傀儡が作業をやめ、1 分間ついてきます。ついてきている間にもう一度吹くと、今立っている場所を新しい家にします。新しい農場への引っ越しに便利です。</li>
+<li><strong>収納先のチェストを指定：</strong>フルスを持ってスニークしながらチェスト、樽、シュルカーボックスを右クリック。緑のきらめきが出たら優先収納先に指定されています（ラージチェストは両方まとめて。もう一度クリックすると解除され、煙が出ます）。傀儡は収穫物をしまうとき、範囲内の指定チェストから先に入れます。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="puppet">ひょうたん傀儡</h2>
+<figure><img src="images/calabash_puppet.gif" alt="ひょうたん傀儡" loading="lazy"></figure>
+<p>ひょうたんから小さな守り神が生まれるという昔話があります。<strong>ひょうたん傀儡</strong>はそれをこの Mod なりに形にしたもの。藁を束ねた胴と手足、麻布の顔には琥珀色に光る十字縫いの目、頭にはくたっとした<strong>ひょうたん帽子</strong>。</p>
+<h3>目覚めさせる</h3>
+<p>スノーゴーレムやアイアンゴーレムと同じ要領です。</p>
+<blockquote>一番下に<strong>干草の俵</strong> → その上に<strong>くり抜かれたカボチャ</strong>（またはジャック・オ・ランタン） → さらに上に<strong>乾燥ひょうたん</strong></blockquote>
+<p>ひょうたんを置いた瞬間、3 つのブロックがひょうたん傀儡になります。帽子は使ったひょうたんの色になるので、16 色から選べます。干草の俵があった場所が傀儡の「家」で、普段はその周りで過ごします。</p>
+<p>傀儡は<strong>お手伝い専門で、戦いません</strong>。村の外では誰も農作業をしてくれないというバニラの隙間を埋めてくれます。</p>
+<h3>職業：メインハンドで職業、オフハンドで対象を絞る</h3>
+<p>道具を持って傀儡を右クリックすると、<strong>メインハンド</strong>に持たせます。道具で職業が決まります。<strong>オフハンドが空</strong>なら、その職業の仕事を全部こなします。<strong>オフハンドに見本</strong>（原木、石、種など）を持たせると、その 1 種類だけを扱います。牧童は家の近くのチェストから餌を取ります。素手でスニーク右クリックすると、道具・素材・持ち物をすべて返してくれます。乾燥ひょうたん（無地でも染色済みでも）で右クリックすると帽子を交換でき、古い帽子は返ってきます。</p>
+<div class="table-wrap"><table>
+<tr><th>職業</th><th>メインハンド</th><th>オフハンド</th><th>仕事内容</th></tr>
+<tr><td><strong>庭師</strong></td><td>クワ</td><td>空、または作物 1 種</td><td>家の近くの熟した作物を収穫して植え直します。茎になったスイカやカボチャ、つるの熟したひょうたんも収穫。竹・サトウキビ・サボテンは一番下を残します</td></tr>
+<tr><td><strong>牧童</strong></td><td>リード</td><td>空、または餌 1 個</td><td>近くの動物に餌をやって繁殖させ（餌を渡せばその餌だけ）、十分な数（初期値 12）になると止めます。餌は持ち物と近くのチェストから取り、なくなると止めます</td></tr>
+<tr><td><strong>きこり</strong></td><td>斧</td><td>空、または原木 1 種</td><td>近くの自然の木を人と同じように下から切り倒し（原木を渡せばその種類だけ）、苗木を植え直して少し休みます。一括伐採系 Mod にも対応。木造の家には手を出しません</td></tr>
+<tr><td><strong>鉱夫</strong></td><td>ツルハシ</td><td>空、ブロック 1 種、またはシャベル</td><td>家の横から階段状の坑道を掘ります。まず 10 段下へ（高さ 3 ブロックなので歩いて戻れます）、底に部屋を掘って作業範囲の端まで広げていきます。壁に見えた鉱石も掘ります（ブロックを渡せばそのブロックを掘ります）。オフハンドのシャベルで土・砂・砂利を掘ります</td></tr>
+<tr><td><strong>整地師</strong></td><td>シャベル</td><td>空、ブロック 1 種、またはツルハシ</td><td>家の周りの盛り上がった自然の地面を 1 層ずつ削ります。シャベルで掘れるものは全部、上に咲いた花も一緒に。ブロック（砂など）を渡せばそれだけ、ツルハシを渡せば石も掘ります。建物や木、水や溶岩に接したブロックには手を出しません</td></tr>
+<tr><td><strong>釣り師</strong></td><td>釣り竿</td><td>空</td><td>近くの水辺に行き、30〜60 秒ごとに何かを釣り上げます</td></tr>
+<tr><td><strong>羊飼い</strong></td><td>ハサミ</td><td>空、または羊毛 / 染料</td><td>家の近くの毛が伸びた羊の毛を刈り（渡せばその色だけ）、羊毛を持ち帰ります</td></tr>
+<tr><td><strong>薬師</strong></td><td>ひょうたんの水筒</td><td>空</td><td>その効果が切れているか切れそうなときに近寄って一口飲ませてくれます。治癒のポーションなら、けがをしたあなたや他の傀儡も治します</td></tr>
+</table></div>
+<p><strong>鉱夫は坑道に明かりを灯します。</strong>家の近くのチェストから松明を取り（一度に 16 本、持ち物に入れておきます）、暗い場所に置きます。チェストに松明がなければ置きません。水や溶岩、プレイヤーが置いたブロックに阻まれたら、別の方向から階段を掘り直します。</p>
+<p>傀儡はフェンスゲートや木のドアを開け、通ったあとは閉めるので、動物が逃げません。ゲートのない囲いでも、牧童と羊飼いはフェンス越しに餌やりや毛刈りができます。収穫物はまず傀儡の持ち物に、次に家の近くのチェストか樽に入れます（しまうときはチェストを開けます）。掘る速さは道具次第で、木（最も遅い）からネザライト（最も速い）まで。1 ブロック掘るごとに 1 秒休むので、プレイヤーより速くはなりません。効率強化・幸運・シルクタッチ・耐久力はすべて有効で、道具は普通にすり減ります。使えないものを渡すと、煙を出してカチッと鳴らします。</p>
+<p>ぶらぶらしているだけの傀儡は泳いで行ってしまうことがないので、島に住む傀儡はずっと島にいます。仕事があるときは水を渡ります。</p>
+<p>薬師はひょうたんの水筒と傀儡をつなぐ職業です。暗視の水筒を持たせれば、鉱山で暗視を切らすことはもうありません。治癒を持たせれば、ポケットサイズのお医者さんです。</p>
+</section>
+
+<section class="card">
+<h2 id="swallows">ひょうたんの巣箱とツバメ</h2>
+<figure><img src="images/swallows_on_bamboo.webp" alt="乾燥した竹の棚に並ぶツバメ" loading="lazy"></figure>
+<p>北米には、中をくり抜いた乾燥ひょうたんを高い竿に吊るしてムラサキツバメを呼ぶ習慣があります。韓国の昔話『興夫伝』では、軒下のツバメがひょうたんの種を運んできて、育ったひょうたんの中から金銀があふれ出します。この Mod のツバメはその両方から生まれました。ツバメのように村の軒下に泥の巣を作り、ムラサキツバメのように人が吊るしたひょうたんの家に住みつきます。</p>
+<h3>ひょうたんの巣箱</h3>
+<p><strong>置いてある乾燥ひょうたん</strong>（無地でも染色済みでも）に<strong>ハサミ</strong>を使って巣穴を開けると、<strong>ひょうたんの巣箱</strong>になります。ブロックの下に吊るすことも、フェンスや塀、乾燥した竹の柱の上に立てることもできます。ツバメのつがい 1 組が住めます。</p>
+<h3>ツバメの巣とツバメ</h3>
+<ul>
+<li>泥の<strong>ツバメの巣</strong>は村にだけあり、家の軒下の壁にくっついています。1 つの巣に 1〜2 羽が住んでいます。</li>
+<li><strong>ツバメ</strong>は昼間は家の周りを飛び回り、夜や雨のときは巣に戻ります。それ以外の場所には出現しません。</li>
+<li>高い場所で休むのが好きで、横向きの<strong>乾燥した竹</strong>が大好き。電線に並ぶ鳥のように一列に止まります。</li>
+<li>ツバメは飼いならせず、何も落としませんが、封魔のひょうたんで捕まえられます。ツバメのスポーンエッグもあります。</li>
+<li>巣や巣箱を<strong>シルクタッチ</strong>で壊すと、中のツバメも一緒に引っ越します。</li>
+</ul>
+<h3>子育て</h3>
+<ul>
+<li>つがいが住む巣や巣箱からは、朝にときどき<strong>ひな</strong>が飛び出します。大きさは半分で、生まれた巣の近くで過ごし、1 日で大人になります。</li>
+<li>家のない大人のツバメは、24 ブロック以内で空きのある巣箱か巣を探します。<strong>ツバメは新しい巣を作らない</strong>ので、若いツバメを引き留めたいなら巣箱を吊るしましょう。家のないツバメもその辺りにとどまり、デスポーンしません。</li>
+<li>32 ブロック以内に家のないツバメが 3 羽いると、繁殖が止まります。</li>
+</ul>
+<h3>巣箱から届く種</h3>
+<p>巣箱から朝に飛び立つツバメは、半分の確率で種を 1 つ落とします。</p>
+<div class="table-wrap"><table>
+<tr><th>種</th><th>確率</th></tr>
+<tr><td>小麦の種</td><td>40%</td></tr>
+<tr><td>ビートルートの種</td><td>18%</td></tr>
+<tr><td>カボチャの種</td><td>14%</td></tr>
+<tr><td>スイカの種</td><td>14%</td></tr>
+<tr><td>ひょうたんの種</td><td>10%</td></tr>
+<tr><td><strong>不思議なひょうたんの種</strong></td><td>4%</td></tr>
+</table></div>
+<p>泥の巣のツバメは種を落としません。ツバメが運ぶひょうたんの種と不思議なひょうたんの種は、設定 <code>[seeds]</code> の <code>seedsFromSwallows</code> でオフにできます。</p>
+<h3>金のひょうたん</h3>
+<ul>
+<li><strong>不思議なひょうたんの種</strong>は普通の種と同じように植えます。育ったつるは株全体が「金」の印を持ち、茎を壊すと不思議なひょうたんの種が戻ってきます。</li>
+<li>実をつけるたびに 4 分の 1 の確率で<strong>金の実</strong>がなります。実がついた時点から金色で、熟すときらきら光ります。</li>
+<li>熟してから摘むと<strong>金のひょうたん</strong>。ひょうたんと同じように置け、金のひょうたんの果肉 4 個にクラフトできます。</li>
+<li>熟す前にハサミで切ると<strong>小さな金のひょうたん</strong>。満腹度 12 で満腹度回復量も高い、上等なおやつです。</li>
+</ul>
+</section>
+
+<section class="card">
+<h2 id="items">アイテム一覧</h2>
+<div class="table-wrap"><table>
+<tr><th>分類</th><th>アイテム</th></tr>
+<tr><td>作物</td><td>ひょうたんの種、不思議なひょうたんの種、ひょうたんのつる、野生のひょうたん</td></tr>
+<tr><td>食べ物・素材</td><td>ひょうたん、小さなひょうたん、金のひょうたん、小さな金のひょうたん、乾燥ひょうたん、小さな乾燥ひょうたん、ひょうたんの果肉、焼いたひょうたんの果肉、金のひょうたんの果肉、乾燥した竹</td></tr>
+<tr><td>ブロック</td><td>ひょうたんの果肉ブロック、金のひょうたんの果肉ブロック、護符の机、ツバメの巣</td></tr>
+<tr><td>装飾</td><td>ひょうたんの置物（16 色）、ひょうたんランタンと小さなひょうたんランタン（16 色、吊り下げ可）、ひょうたんの巣箱（17 色）、乾燥した竹の棚</td></tr>
+<tr><td>道具</td><td>ひょうたんの水筒、フルス</td></tr>
+<tr><td>宝具</td><td>封魔のひょうたん、鎮魔のひょうたん、乾坤のひょうたん（すべて染色可）</td></tr>
+<tr><td>モブ</td><td>ひょうたん傀儡、ツバメ</td></tr>
+</table></div>
+<p>ひょうたん系のアイテムは手に持つと 3D モデルで表示されます。ひょうたんは手のひらに立てて持ち、水筒には栓と紐が、封魔のひょうたんには赤い栓と紫の紐が付いています。</p>
+</section>
+
+<section class="card">
+<h2 id="versions">対応バージョン</h2>
+<div class="table-wrap"><table>
+<tr><th>Minecraft</th><th>ローダー</th></tr>
+<tr><td>1.20, 1.20.1</td><td>Fabric, Forge</td></tr>
+<tr><td>1.20.6</td><td>NeoForge, Fabric, Forge</td></tr>
+<tr><td>1.21.1</td><td>NeoForge, Fabric, Forge</td></tr>
+<tr><td>1.21.11</td><td>NeoForge, Fabric, Forge</td></tr>
+<tr><td>26.1, 26.1.1, 26.1.2</td><td>NeoForge, Fabric, Forge</td></tr>
+<tr><td>26.2</td><td>NeoForge, Fabric, Forge</td></tr>
+<tr><td>26.3</td><td>NeoForge, Fabric, Forge</td></tr>
+</table></div>
+<p>Fabric 版には Fabric API が必要です。NeoForge 版と Forge 版は前提 Mod 不要です。</p>
+<p>言語：英語、簡体字中国語、繁体字中国語、日本語。</p>
+</section>
+
+<section class="card">
+<h2 id="modpacks">Modpack について</h2>
+<p>Calabash は Modpack に自由に入れていただいて構いません。連絡も不要です！Mod ページへのリンクがあると嬉しいですが、必須ではありません。</p>
+<p>ただし、Mod ファイルを他のサイトに再アップロードするのはご遠慮ください。代わりに Mod ページへリンクしてください。</p>
+</section>
+
+<p class="outro">一粒の種から始めよう。つるが壁を登り、花を咲かせ、緑から金色へ変わっていくのを眺めて。乾かして、色を塗って、明かりを灯して、ポーションを詰めて、宝具に変えて、ツバメのために吊るして、最後はひょうたん帽子の小さな助っ人を目覚めさせて畑の世話を任せましょう。<br><strong>ひょうたんの中には何がある？植えて確かめてみよう。</strong></p>
+
+</main>
+</div>
+<footer>Calabash は All Rights Reserved です。Modpack への収録は自由ですが、ファイルの再配布はご遠慮ください。</footer>
+<script>
+// keep the current section when switching language
+document.querySelectorAll('.langs a').forEach(a=>{
+  a.addEventListener('click',()=>{ if(location.hash) a.href=a.getAttribute('href').split('#')[0]+location.hash; });
+});
+// highlight the section in view
+const links=[...document.querySelectorAll('.toc a')];
+const map=new Map(links.map(l=>[l.getAttribute('href').slice(1),l]));
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.remove('active'));
+  const l=map.get(e.target.id); if(l) l.classList.add('active');}})},{rootMargin:'-80px 0px -70% 0px'});
+document.querySelectorAll('h2[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>
