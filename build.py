@@ -79,7 +79,7 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font-size:.9
 main{min-width:0}
 .hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow);
   display:grid;gap:16px;margin-bottom:24px}
-.hero img{border-radius:10px;display:block;width:100%;max-width:720px}
+.hero img{border-radius:10px;display:block;width:100%}
 .hero p.tagline{font-size:1.15rem;margin:0;color:var(--muted)}
 h1{font-size:2rem;line-height:1.2;margin:0}
 section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 24px 20px;margin-bottom:20px;box-shadow:var(--shadow)}

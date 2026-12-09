@@ -62,7 +62,7 @@ code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font-size:.9
 main{min-width:0}
 .hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:var(--shadow);
   display:grid;gap:16px;margin-bottom:24px}
-.hero img{border-radius:10px;display:block;width:100%;max-width:720px}
+.hero img{border-radius:10px;display:block;width:100%}
 .hero p.tagline{font-size:1.15rem;margin:0;color:var(--muted)}
 h1{font-size:2rem;line-height:1.2;margin:0}
 section.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 24px 20px;margin-bottom:20px;box-shadow:var(--shadow)}
@@ -95,6 +95,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <li><a href="#dried">干葫芦</a></li>
 <li><a href="#flask">葫芦药瓶</a></li>
 <li><a href="#talisman">画符台</a></li>
+<li><a href="#fangshi">方士村民</a></li>
 <li><a href="#sealing">收妖葫芦</a></li>
 <li><a href="#quelling">镇妖葫芦</a></li>
 <li><a href="#realm">乾坤葫芦</a></li>
@@ -165,17 +166,17 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 </table></div>
 <p>小葫芦对应现实中可作蔬菜的嫩葫芦（瓠子），可以食用。</p>
 <h3>葫芦瓤</h3>
-<p>一个小葫芦放入合成格可取出 <strong>4 份葫芦瓤</strong>。葫芦瓤可以生吃，放入熔炉、烟熏炉或营火可烤成<strong>烤葫芦瓤</strong>，恢复的饥饿值与烤马铃薯相同。</p>
+<p>葫芦放入合成格可取出葫芦瓤：一个葫芦 <strong>4 份</strong>，一个小葫芦 <strong>2 份</strong>。葫芦瓤可以生吃，放入熔炉、烟熏炉或营火可烤成<strong>烤葫芦瓤</strong>，恢复的饥饿值与烤马铃薯相同。</p>
 <ul>
 <li><strong>4 份葫芦瓤</strong>可以合成一块<strong>葫芦瓤块</strong>，从高处落在上面只受两成摔落伤害。</li>
-<li>一个<strong>金葫芦</strong>放入合成格可取出 <strong>4 份金葫芦瓤</strong>，这是金葫芦瓤的唯一来源。金葫芦瓤与金胡萝卜一样是高级食物；<strong>4 份金葫芦瓤</strong>可以合成<strong>金葫芦瓤块</strong>，也可以拆回。金葫芦瓤用于在铁砧上修补镇妖葫芦，金葫芦瓤块用于扩建乾坤葫芦内的小岛。金葫芦的获取方式见<a href="#swallows">葫芦鸟屋与燕子</a>。</li>
+<li>一个<strong>金葫芦</strong>放入合成格可取出 <strong>4 份金葫芦瓤</strong>，一个<strong>小金葫芦</strong>可取出 <strong>2 份</strong>，金葫芦瓤只能这样获得。金葫芦瓤与金胡萝卜一样是高级食物；<strong>4 份金葫芦瓤</strong>可以合成<strong>金葫芦瓤块</strong>，也可以拆回。金葫芦瓤用于在铁砧上修补镇妖葫芦，金葫芦瓤块用于扩建乾坤葫芦内的小岛。金葫芦的获取方式见<a href="#swallows">葫芦鸟屋与燕子</a>。</li>
 </ul>
 <h3>种子来源</h3>
 <ul>
 <li><strong>野生葫芦</strong>：在丛林、竹林和热带草原的草地上生成，有的挂着小青葫芦（葫芦原产于非洲热带草原）。破坏可得种子，用剪刀或精准采集可以整丛取下作为装饰。</li>
 <li>破坏原版藤蔓时有小概率掉落。</li>
 <li>向流浪商人购买，价格为 1 绿宝石。</li>
-<li>丛林神庙和村庄的箱子中有概率出现。</li>
+<li>原版的战利品箱中都有概率出现（丛林神庙、村庄、沙漠神殿、要塞等），丛林神庙和村庄里更常见。</li>
 <li>住在葫芦鸟屋里的燕子早上出窝时有概率丢下。</li>
 </ul>
 <p>以上每一种来源都可以在配置文件中单独开关。</p>
@@ -195,6 +196,8 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>现实中的葫芦灯是在干葫芦外壳上镂刻花纹，点灯后光从缝隙中透出。模组中的葫芦灯灯身带有透光的纹缝，亮度分别为 15 和 12，可以放在地上，也可以<strong>倒挂</strong>在方块下方。灯的颜色继承所用的干葫芦，之后也能用染料换色。</p>
 <h3>干竹与竹架</h3>
 <p>把竹子放入烟熏炉或营火可得到<strong>干竹</strong>。干竹可以像锁链一样朝三个方向摆放，同一格内最多交叉放置三根，交叉处有麻绳绑扎。用干竹搭成的竹架可供葫芦藤攀爬。</p>
+<h3>挂在竹竿下</h3>
+<p>拿着干葫芦、小干葫芦（原色或染色）、葫芦灯或葫芦鸟屋对着<strong>横放干竹的底面</strong>放，就会用一截麻绳挂在竹竿下，可以搭一排晾葫芦的竹竿。拆掉竹竿，挂着的葫芦会掉下来。挂着的大干葫芦也能用剪刀开洞做成鸟屋，做好后还挂着。</p>
 </section>
 
 <section class="card">
@@ -213,6 +216,8 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 </ul>
 <h3>酿造</h3>
 <p>把装有水或药水的葫芦药瓶放入<strong>酿造台</strong>原本放玻璃瓶的位置，按原版配方加入材料，<strong>整瓶药水会一起酿造</strong>成新的药水，延长时间、提升等级、转换效果均可，一次就是 16 口。</p>
+<h3>酒馆饮品</h3>
+<p>森罗物语：酒馆的饮品也能装：25 种瓶装饮品和 14 种鸡尾酒。酿造等级和特调效果会保留，不同等级或效果的不能混装；倒完会返还酒馆的空酒瓶或空酒杯。莫洛托夫鸡尾酒是用来扔的，不能装。</p>
 </section>
 
 <section class="card">
@@ -239,6 +244,17 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 </section>
 
 <section class="card">
+<h2 id="fangshi">方士村民</h2>
+<figure><img src="images/fangshi.webp" alt="站在画符台旁的方士" loading="lazy"></figure>
+<p>方士是古代通晓符箓、丹药与方术的人。模组中方士是一种村民职业，工作方块是<strong>画符台</strong>：在没有工作的村民附近放一个画符台，他就可能当上方士。新生成的村庄里也会有方士的屋子（原版五种村庄的制图师小屋，里面的制图台换成了画符台），出现得和制图师小屋差不多多。</p>
+<ul>
+<li><strong>收购</strong>：墨囊、纸、红色染料、荧光墨囊。</li>
+<li><strong>出售</strong>：葫芦种子、随机颜色的干葫芦、葫芦灯、葫芦鸟屋、装着治疗药水的葫芦药瓶和葫芦丝；等级高了还卖收妖葫芦、乾坤葫芦和镇妖葫芦（要再加一点红色染料、末影珍珠或荧光墨囊）。</li>
+<li>神秘的葫芦种子不卖，还是得靠鸟屋里的燕子带回来。</li>
+</ul>
+</section>
+
+<section class="card">
 <h2 id="sealing">收妖葫芦</h2>
 <p>《西游记》平顶山一难中，银角大王手持紫金红葫芦，叫一声名字，孙悟空应声便被吸了进去。<strong>收妖葫芦</strong>的设定来源于此。</p>
 <h3>用法</h3>
@@ -254,6 +270,8 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <li><strong>玩家和首领</strong>（末影龙、凋灵、监守者、远古守卫者等）无法收取。</li>
 <li>其他玩家的宠物默认无法收取，服务器可以在配置中开启。</li>
 </ul>
+<h3>灌进乾坤葫芦</h3>
+<p>拿着装有生物的收妖葫芦，潜行右键自己放下的乾坤葫芦，生物会直接出现在里面的小岛上，不用自己进去。鱼等水里的生物要岛上有水才行；灌不进去时冒烟并咔哒一声，生物仍在收妖葫芦里。灌进去的生物不会自然消失。</p>
 </section>
 
 <section class="card">
@@ -284,12 +302,26 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <h3>携带</h3>
 <p>把葫芦挖下后，它会记住内部的空间。换一个地方重新放下再进入，仍是原来的小岛，箱子里的物品保持不变。每制作一只新的乾坤葫芦，就对应一座新的小岛。</p>
 <h3>扩建</h3>
-<p>拿着<strong>金葫芦瓤块</strong>右键葫芦口，可以把小岛四周各扩大一圈。第 1 次扩建需要 1 块，第 2 次需要 2 块，以此类推，可以分多次放入，最多扩建 12 次，小岛从 9×9 扩大到 <strong>33×33</strong>。</p>
+<p>拿着<strong>金葫芦瓤块</strong>右键葫芦口，可以把小岛四周各扩大一圈。第 1 次扩建需要 1 块，第 2 次需要 2 块，以此类推，可以分多次放入，默认最多扩建 28 次，小岛从 9×9 扩大到 <strong>65×65</strong>（服主可以在配置文件里把上限调到最大 511×511，也能调整消耗倍率）。</p>
+<p>扩建时只往新多出来的一圈补葫芦瓤，不会把岛里挖出的地下室填上。新的一圈从岛面开始一层层往下长出来，边上冒出光点。边长超过约 125 后，岛的倒锥底部会碰到维度底部，变成平底。</p>
+<h3>在葫芦里睡觉</h3>
+<p>和外面一样，夜里或雷暴时可以在葫芦里的床上睡觉。多人游戏里，葫芦里和主世界的人一起算是否跳过夜晚。在葫芦里睡觉<strong>不会设置重生点</strong>，免得在自己身上的葫芦里复活。生物掉出小岛也和玩家一样，会回到外面的葫芦旁边，不会受伤。</p>
+<h3>乾坤葫芦分身</h3>
+<p>想给同一座岛开几道门？<strong>拿着磁石潜行右键自己放下的乾坤葫芦</strong>，会用掉一个磁石和背包里的一个大干葫芦（什么颜色都行），做出一个<strong>分身</strong>，颜色跟那个大干葫芦一样。</p>
+<ul>
+<li>把分身放在别处，右键就能进到主葫芦里的那片天地，出来时回到分身旁边。分身微微发光，周围时不时飘着紫色的传送粒子。</li>
+<li>挖下来还是分身，可以搬走；从这个分身进去、还在里面的人会被送回分身原来的位置。</li>
+<li>拿着分身潜行右键它连着的主葫芦，会收回这片天地的所有分身，旧分身全都变回大干葫芦。</li>
+<li>只有放下主葫芦的人能做分身、收回分身。</li>
+</ul>
+<h3>保持加载</h3>
+<p>默认关闭。服主可以在 <code>calabash.toml</code> 的 <code>[chunk_loading]</code> 里设置每人和全服的上限，让玩家最近进出的几个乾坤葫芦保持加载；按世界时间 24 小时没人进出就不再加载（<code>realmExpireHours</code>）。</p>
 <h3>安全性</h3>
 <ul>
 <li>乾坤葫芦不受爆炸影响，不能被活塞推动，凋灵和末影龙也无法破坏；玩家可以将其挖下。</li>
 <li>有玩家在内部时葫芦被挖走，内部的玩家会被移出，落在葫芦原来的位置。</li>
 <li>乾坤葫芦内部不能再放置乾坤葫芦。</li>
+<li>服主可以在 <code>calabash.toml</code> 的 <code>[realm_calabash]</code> 里用 <code>maxIslandSize</code>（9 ~ 511）调整小岛上限，用 <code>growthCostMultiplier</code>（0.05 ~ 10）调整扩建消耗倍率。</li>
 </ul>
 </section>
 
@@ -300,6 +332,8 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <ul>
 <li><strong>召集葫芦傀儡</strong>：右键吹奏，32 格内属于自己的葫芦傀儡会停下工作，跟随玩家一分钟。跟随途中再吹奏一次，傀儡会把家设在吹奏时所站的位置，可以用这种方式把傀儡带到新的农场。</li>
 <li><strong>指定存放的箱子</strong>：拿着葫芦丝潜行右键箱子、木桶或潜影盒，出现绿色星星粒子即标记为“优先存放”（大箱子两半一起标记；再次点击取消标记，出现烟雾粒子）。傀儡存放收获时，活动范围内有已标记且未装满的箱子时优先放入。</li>
+<li><strong>查看工作范围</strong>：潜行右键自己的傀儡，会用它帽子颜色的粒子标出工作范围，四角各有一根粒子柱，家的位置立起一根绿色光柱，约 10 秒后消失，只有你自己看得到。</li>
+<li><strong>保持区块加载</strong>（需服务器开启）：范围还显示着时再潜行右键一次，家的光柱变成白色即为选中；再来一次取消。</li>
 </ul>
 </section>
 
@@ -324,27 +358,35 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <tr><td><strong>渔夫</strong></td><td>钓鱼竿</td><td>空</td><td>走到附近水边钓鱼，每隔半分钟到一分钟钓上一件物品</td></tr>
 <tr><td><strong>牧羊人</strong></td><td>剪刀</td><td>空，或一块羊毛或一种染料</td><td>剪家附近长好毛的羊（指定羊毛或染料时只剪这种颜色），羊毛收入背包</td></tr>
 <tr><td><strong>药童</strong></td><td>葫芦药瓶</td><td>空</td><td>主人缺少该药效或药效即将结束时，走过去喂一口；装的是治疗药水时，还会为受伤的主人和其他傀儡治疗</td></tr>
+<tr><td><strong>摇柄工</strong></td><td>机械动力的手摇曲柄</td><td>空</td><td>在家附近找一个手摇曲柄，站在旁边一直摇，给连着的机器供动力；一个曲柄只有一只傀儡摇；背包满了也照常干活。需要机械动力</td></tr>
+<tr><td><strong>添火工</strong></td><td>机械动力的余烬面粉</td><td>1 个燃料作样品</td><td>用这种燃料给家附近的烈焰人燃烧室添火，燃料从背包和附近箱子里拿；只照看上面放着工作盆或流体储罐的燃烧室；普通燃料在快熄时添，样品是烈焰蛋糕时一直保持超热。需要机械动力</td></tr>
 </table></div>
 <p><strong>矿工会给矿道插火把</strong>：火把从家附近的箱子里拿（一次拿 16 个，留在背包里），插在矿道里黑的地方；箱子里没有火把就不插。碰到水、岩浆或玩家放的方块挖不下去时，矿工会换个方向重新开阶梯。</p>
 <p>傀儡会自行打开栅栏门和木门，进出后随手关上；没有门的围栏，牧童和牧羊人也可以隔着栅栏喂食、剪毛。收获先存放在傀儡身上，再放入家附近的箱子或木桶（放东西时会打开箱子）。挖掘速度取决于工具材质，从木质（最慢）到下界合金（最快），每挖完一块停一秒，不会比玩家挖得快；效率、时运、精准采集、耐久等附魔均有效，工具会正常磨损。给予的材料无法使用时，傀儡会冒出烟雾并发出“咔哒”声表示拒绝。</p>
 <p>闲逛中的傀儡不会下水游走，住在小岛上的傀儡会一直待在岛上；有活要干时仍会过水。</p>
 <p>药童职业把葫芦药瓶与葫芦傀儡联系起来：装入夜视药水可以持续提供夜视效果，装入治疗药水则可以为主人治疗。</p>
+<p><strong>矿工不会把自己困住</strong>：矿道墙上的矿最多只挖到比地面低一格，不会挖出深坑；万一掉进坑里，会跳起来用背包里的石头、泥土垫脚爬出来。</p>
+<p><strong>其他模组的作物</strong>：园丁也会收农夫乐事的番茄（包括攀在绳子上的）和稻穗、神秘农业的作物、潘马斯农场 2：作物的绝大多数作物，以及模组瓜类。整合包作者可以用方块标签 <code>calabash:puppet_crops</code>、<code>calabash:puppet_regrowing_crops</code>、<code>calabash:puppet_fruit_seeded_crops</code>、<code>calabash:puppet_ignored_crops</code> 和物品标签 <code>calabash:puppet_crop_samples</code> 调整。</p>
+<p><strong>主人与领地</strong>：没有主人的傀儡，第一个给它工具的玩家会成为主人；只有主人能给它工具、样品、换帽子或取回东西。主人不能破坏方块的领地，傀儡不会进去，也不会在里面干活（支持 NeoForge、Fabric 和 Forge 1.20～1.20.1，已用 Open Parties and Claims 测试）。</p>
+<p><strong>区块加载</strong>：默认关闭。服主可以在 <code>calabash.toml</code> 的 <code>[chunk_loading]</code> 里设置每人和全服的上限，再用葫芦丝选中要保持加载的傀儡。可能明显增加性能消耗，建议从 1～2 只开始。</p>
+<p>摇柄工、添火工和领地检查在 Forge 1.20.6 及以上版本暂不支持。</p>
 </section>
 
 <section class="card">
 <h2 id="swallows">葫芦鸟屋与燕子</h2>
-<figure><img src="images/swallows_on_bamboo.webp" alt="落在干竹架上的燕子" loading="lazy"></figure>
+<figure><img src="images/swallows_on_bamboo.webp" alt="落在干竹上的燕子" loading="lazy"></figure>
 <p>北美有把掏空的干葫芦挂在高杆上招引紫崖燕筑巢的习俗；韩国民间故事《兴夫传》中，屋檐下的燕子衔来一颗葫芦种子，结出的葫芦里装满了金银。模组中的燕子取材于这两种燕科鸟类：像家燕一样在村庄房屋的屋檐下衔泥筑窝，也像紫崖燕一样住进人挂起的葫芦屋。</p>
 <h3>葫芦鸟屋</h3>
 <p>用<strong>剪刀右键摆放着的干葫芦</strong>（原色或染色），在上面开出巢洞，得到<strong>葫芦鸟屋</strong>。鸟屋可以倒挂在方块下方，也可以摆在栅栏、石墙、干竹等杆子顶上，最多住一对燕子。</p>
 <p>把鸟屋挂在<strong>有燕子出没的地方</strong>，长大的幼燕或无家可归的燕子就会住进来，不需要喂食或照顾。</p>
 <h3>泥燕窝与燕子</h3>
 <ul>
-<li><strong>泥燕窝</strong>只在村庄中生成，粘在房屋屋檐外侧的墙上，每个窝里住一到两只燕子。</li>
+<li><strong>泥燕窝</strong>会在村庄中生成，粘在房屋屋檐外侧的墙上；也会在山地、恶地、河流、热带草原、草甸、樱花林和石岸生成，粘在天然崖壁突出部分的下面。每个窝里住一到两只燕子。</li>
 <li><strong>燕子</strong>白天在家附近飞行，天黑或下雨时回到窝中，天亮后再飞出。燕子不会自然生成，也不会在野外出现。</li>
 <li>燕子喜欢落在高处休息，附近有横放的<strong>干竹</strong>时大多落在干竹上，像电线上的燕子一样排成一排。</li>
 <li>燕子不能驯服，没有掉落物，可以用收妖葫芦收取；也有对应的刷怪蛋。</li>
 <li>用<strong>精准采集</strong>破坏泥燕窝或鸟屋，里面的燕子会跟着一起搬家。</li>
+<li>村庄泥燕窝会生成在带有结构标签 <code>#calabash:swallow_nest_structures</code>（默认包含所有 <code>#minecraft:village</code>）的结构里，村庄改造类模组的村子也有。野外泥燕窝可以用 <code>[swallows]</code> 下的 <code>wildSwallowNests</code> 关闭，生成的群系和崖壁方块可以用数据包标签 <code>#calabash:has_wild_swallow_nests</code>、<code>#calabash:swallow_nest_cliffs</code> 调整。</li>
 </ul>
 <h3>繁殖与找家</h3>
 <ul>
@@ -356,20 +398,21 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>住在葫芦鸟屋里的燕子早上出窝时，有 1/2 的概率丢下一颗种子：</p>
 <div class="table-wrap"><table>
 <tr><th>种子</th><th>概率</th></tr>
-<tr><td>小麦种子</td><td>40%</td></tr>
+<tr><td>小麦种子</td><td>36%</td></tr>
 <tr><td>甜菜种子</td><td>18%</td></tr>
 <tr><td>南瓜种子</td><td>14%</td></tr>
 <tr><td>西瓜种子</td><td>14%</td></tr>
 <tr><td>葫芦种子</td><td>10%</td></tr>
-<tr><td><strong>神秘的葫芦种子</strong></td><td>4%</td></tr>
+<tr><td><strong>神秘的葫芦种子</strong></td><td>8%</td></tr>
 </table></div>
 <p>泥燕窝里的燕子不丢种子。葫芦种子和神秘的葫芦种子可以通过配置项 <code>seedsFromSwallows</code>（位于 <code>[seeds]</code> 下）关闭。</p>
+<p>另有保底：连续 15 个早上没有任何鸟屋丢出神秘的葫芦种子时，第 15 个早上第一个出窝的鸟屋必定丢出一颗。</p>
 <h3>神秘的葫芦种子与金葫芦</h3>
 <ul>
 <li><strong>神秘的葫芦种子</strong>的种植方式与葫芦种子相同，种出的整株藤蔓都带有“金”的标记；破坏这株葫芦茎会掉落神秘的葫芦种子。</li>
 <li>这株藤蔓每次坐果时有 1/4 的概率结出<strong>金果</strong>。金果从小青果阶段起就呈金色，成熟后周围会出现金色闪光粒子。</li>
 <li>成熟的金果摘下得到<strong>金葫芦</strong>，可以像葫芦一样摆放，合成 4 份金葫芦瓤。</li>
-<li>未成熟的金果用剪刀剪下得到<strong>小金葫芦</strong>，可以食用，恢复 12 点饥饿值，饱和度很高。</li>
+<li>未成熟的金果用剪刀剪下得到<strong>小金葫芦</strong>，可以食用，恢复 12 点饥饿值，饱和度很高；也可以合成 2 份金葫芦瓤。</li>
 </ul>
 </section>
 
@@ -382,8 +425,9 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <tr><td>方块</td><td>葫芦瓤块、金葫芦瓤块、画符台、泥燕窝</td></tr>
 <tr><td>装饰</td><td>葫芦摆件（16 色）、葫芦灯与小葫芦灯（16 色，可倒挂）、葫芦鸟屋（17 色）、干竹架</td></tr>
 <tr><td>器物</td><td>葫芦药瓶、葫芦丝</td></tr>
-<tr><td>法宝</td><td>收妖葫芦、镇妖葫芦、乾坤葫芦（均可染色）</td></tr>
+<tr><td>法宝</td><td>收妖葫芦、镇妖葫芦、乾坤葫芦、乾坤葫芦分身（均可染色）</td></tr>
 <tr><td>生物</td><td>葫芦傀儡、燕子</td></tr>
+<tr><td>村民</td><td>方士职业</td></tr>
 </table></div>
 <p>葫芦类物品拿在手中时显示为立体模型：葫芦竖着托在手上，药瓶带瓶塞和绳子，收妖葫芦有红色瓶塞和紫色绳结。</p>
 </section>
@@ -400,6 +444,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <tr><td>26.1、26.1.1、26.1.2</td><td>NeoForge、Fabric、Forge</td></tr>
 <tr><td>26.2</td><td>NeoForge、Fabric、Forge</td></tr>
 <tr><td>26.3</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>26.4</td><td>NeoForge、Fabric</td></tr>
 </table></div>
 <p>Fabric 版需要安装 Fabric API；NeoForge 版和 Forge 版无需其他前置模组。</p>
 <p>语言：英文、简体中文、繁体中文、日文。</p>
