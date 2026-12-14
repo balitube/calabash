@@ -94,6 +94,8 @@ th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px soli
 tr:last-child td{border-bottom:none}
 th{background:var(--surface-2);font-weight:600;white-space:nowrap}
 td:first-child{white-space:nowrap}
+.options td:nth-child(2){white-space:nowrap}
+.options td:nth-child(n+3){min-width:12em}
 .outro{text-align:center;color:var(--muted);font-size:1.05rem;padding:8px 8px 0}
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text-align:center;padding:20px 16px}
 """
