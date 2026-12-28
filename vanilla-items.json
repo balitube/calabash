@@ -1,0 +1,6 @@
+{
+  "en": {"paper":"Paper","ink_sac":"Ink Sac","string":"String","wooden_buttons":"Any wooden button","planks":"Any planks","torch":"Torch","red":"Red Dye","ender_pearl":"Ender Pearl","ender_eye":"Eye of Ender","feather":"Feather","compass":"Compass","bamboo":"Bamboo","smoker":"Smoker","small_calabashes":"Small Calabash (either version)","calabash_pith_materials":"Calabash Pith (either version)"},
+  "ja": {"paper":"紙","ink_sac":"イカスミ","string":"糸","wooden_buttons":"任意の木のボタン","planks":"任意の板材","torch":"松明","red":"赤色の染料","ender_pearl":"エンダーパール","ender_eye":"エンダーアイ","feather":"羽根","compass":"コンパス","bamboo":"竹","smoker":"燻製器","small_calabashes":"小さなひょうたん（新旧共通）","calabash_pith_materials":"ひょうたんの果肉（新旧共通）"},
+  "zh-hans": {"paper":"纸","ink_sac":"墨囊","string":"线","wooden_buttons":"任意木按钮","planks":"任意木板","torch":"火把","red":"红色染料","ender_pearl":"末影珍珠","ender_eye":"末影之眼","feather":"羽毛","compass":"指南针","bamboo":"竹子","smoker":"烟熏炉","small_calabashes":"小葫芦（新旧均可）","calabash_pith_materials":"葫芦瓤（新旧均可）"},
+  "zh-hant": {"paper":"紙","ink_sac":"墨囊","string":"線","wooden_buttons":"任意木製按鈕","planks":"任意木材","torch":"火把","red":"紅色染料","ender_pearl":"終界珍珠","ender_eye":"終界之眼","feather":"羽毛","compass":"指南針","bamboo":"竹子","smoker":"煙燻爐","small_calabashes":"小葫蘆（新舊皆可）","calabash_pith_materials":"葫蘆瓤（新舊皆可）"}
+}

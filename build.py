@@ -10,6 +10,8 @@ import html
 import re
 from pathlib import Path
 
+from recipes import decorate
+
 ROOT = Path(__file__).resolve().parent
 
 # (code, output file, <html lang>, label in switcher, page title, toc heading, footer)
@@ -24,7 +26,7 @@ LANGS = [
      "Calabash は All Rights Reserved です。Modpack への収録は自由ですが、ファイルの再配布はご遠慮ください。"),
 ]
 
-LOGO = "images/golden_calabash.png"
+SITE_ICON = "images/items/golden_calabash.png"
 
 CSS = """
 :root{
@@ -88,6 +90,31 @@ h3{font-size:1.12rem;margin:22px 0 6px;color:var(--accent)}
 figure{margin:12px 0}
 figure img{border-radius:10px;border:1px solid var(--border);display:block}
 blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--accent-2);background:var(--surface-2);border-radius:0 8px 8px 0}
+.wiki-note{margin:14px 0;padding:10px 14px;border-inline-start:2px solid var(--accent-2);background:var(--surface-2);border-radius:4px;font-size:.94em}
+.wiki-note strong{display:block;margin-bottom:3px;color:var(--accent-2);font-size:.9em}
+.wiki-note p{margin:0}
+.wiki-note p+p{margin-top:8px}
+.wiki-item{display:inline-flex;align-items:center;gap:.35em;margin:.2em .85em .2em 0}
+.wiki-icon{width:1.5em;height:1.5em;object-fit:contain;image-rendering:pixelated;flex:none}
+.recipes{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0}
+.recipe-card{box-sizing:border-box;width:min(100%,16rem);display:flex;flex-direction:column;gap:.25rem;margin:0;padding:.65rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2)}
+.recipe-card figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .5rem;font-weight:600}
+.recipe-card small{font-weight:400;color:var(--muted)}
+.recipe-flow{position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:auto;padding:.5rem .25rem;background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff}
+.recipe-flow.crafting-flow{padding-top:1.4rem}
+.recipe-flow .recipe-badge{position:absolute;inset:.3rem .3rem auto auto;padding:0 .3rem;border-radius:3px;background:#e5e5e5;color:#383838;font-size:.7rem;line-height:1.35;white-space:nowrap}
+.recipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.recipe-grid.smoking,.recipe-grid.talisman{grid-template-columns:1fr}
+.recipe-grid .smoker-flame{width:1rem;height:1rem;justify-self:center;margin-top:.2rem;image-rendering:pixelated;border:0;border-radius:0}
+.recipe-slot{width:clamp(1.55rem,7vw,2rem);aspect-ratio:1;display:grid;place-items:center;position:relative;background:#8b8b8b;border:2px solid;border-color:#555 #eee #eee #555}
+.recipe-flow>.recipe-slot{width:clamp(1.9rem,8vw,2.45rem)}
+.recipe-slot .wiki-icon{width:85%;height:85%;border:0;border-radius:0}
+.recipe-slot b{position:absolute;right:1px;bottom:0;color:white;font:700 .8rem monospace;text-shadow:1px 1px #222}
+.recipe-removed,.removed-items td{background:color-mix(in srgb,var(--surface-2) 86%,#a64c4c)}
+.recipe-removed .recipe-flow{background:#b8a4a4;border-color:#e5d1d1 #735f5f #735f5f #e5d1d1}
+.recipe-removed .recipe-slot{background:#9b7474;border-color:#694b4b #d6baba #d6baba #694b4b}
+.recipe-removed .recipe-arrow{background:#705353}
+.recipe-arrow{width:1.55rem;height:1rem;background:#666;clip-path:polygon(0 33%,60% 33%,60% 0,100% 50%,60% 100%,60% 67%,0 67%)}
 .table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
@@ -126,7 +153,7 @@ def toc_label(h):
 
 
 def build(code, out, lang, label, title, toc_title, footer):
-    body = (ROOT / "content" / f"{code}.html").read_text(encoding="utf-8")
+    body = decorate((ROOT / "content" / f"{code}.html").read_text(encoding="utf-8"), code)
     toc = "\n".join(
         f'<li><a href="#{i}">{toc_label(t)}</a></li>' for i, t in H2.findall(body)
     )
@@ -143,13 +170,13 @@ def build(code, out, lang, label, title, toc_title, footer):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<link rel="icon" href="{LOGO}">
+<link rel="icon" type="image/png" href="{SITE_ICON}">
 {alt}
 <style>{CSS}</style>
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="#top"><img class="brand-icon" src="images/golden_calabash.png" alt="" width="24" height="24">{html.escape(title)}</a>
+<a class="brand" href="#top"><img class="brand-icon" src="{SITE_ICON}" alt="" width="24" height="24">{html.escape(title)}</a>
 <nav class="langs" aria-label="Language">{nav}</nav>
 </div></header>
 <div class="layout" id="top">

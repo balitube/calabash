@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>葫蘆神話 Wiki</title>
-<link rel="icon" href="images/golden_calabash.png">
+<link rel="icon" type="image/png" href="images/items/golden_calabash.png">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="zh-Hans" href="zh-hans.html">
 <link rel="alternate" hreflang="zh-Hant" href="zh-hant.html">
@@ -71,6 +71,31 @@ h3{font-size:1.12rem;margin:22px 0 6px;color:var(--accent)}
 figure{margin:12px 0}
 figure img{border-radius:10px;border:1px solid var(--border);display:block}
 blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--accent-2);background:var(--surface-2);border-radius:0 8px 8px 0}
+.wiki-note{margin:14px 0;padding:10px 14px;border-inline-start:2px solid var(--accent-2);background:var(--surface-2);border-radius:4px;font-size:.94em}
+.wiki-note strong{display:block;margin-bottom:3px;color:var(--accent-2);font-size:.9em}
+.wiki-note p{margin:0}
+.wiki-note p+p{margin-top:8px}
+.wiki-item{display:inline-flex;align-items:center;gap:.35em;margin:.2em .85em .2em 0}
+.wiki-icon{width:1.5em;height:1.5em;object-fit:contain;image-rendering:pixelated;flex:none}
+.recipes{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0}
+.recipe-card{box-sizing:border-box;width:min(100%,16rem);display:flex;flex-direction:column;gap:.25rem;margin:0;padding:.65rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2)}
+.recipe-card figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .5rem;font-weight:600}
+.recipe-card small{font-weight:400;color:var(--muted)}
+.recipe-flow{position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:auto;padding:.5rem .25rem;background:#c6c6c6;border:2px solid;border-color:#fff #555 #555 #fff}
+.recipe-flow.crafting-flow{padding-top:1.4rem}
+.recipe-flow .recipe-badge{position:absolute;inset:.3rem .3rem auto auto;padding:0 .3rem;border-radius:3px;background:#e5e5e5;color:#383838;font-size:.7rem;line-height:1.35;white-space:nowrap}
+.recipe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.recipe-grid.smoking,.recipe-grid.talisman{grid-template-columns:1fr}
+.recipe-grid .smoker-flame{width:1rem;height:1rem;justify-self:center;margin-top:.2rem;image-rendering:pixelated;border:0;border-radius:0}
+.recipe-slot{width:clamp(1.55rem,7vw,2rem);aspect-ratio:1;display:grid;place-items:center;position:relative;background:#8b8b8b;border:2px solid;border-color:#555 #eee #eee #555}
+.recipe-flow>.recipe-slot{width:clamp(1.9rem,8vw,2.45rem)}
+.recipe-slot .wiki-icon{width:85%;height:85%;border:0;border-radius:0}
+.recipe-slot b{position:absolute;right:1px;bottom:0;color:white;font:700 .8rem monospace;text-shadow:1px 1px #222}
+.recipe-removed,.removed-items td{background:color-mix(in srgb,var(--surface-2) 86%,#a64c4c)}
+.recipe-removed .recipe-flow{background:#b8a4a4;border-color:#e5d1d1 #735f5f #735f5f #e5d1d1}
+.recipe-removed .recipe-slot{background:#9b7474;border-color:#694b4b #d6baba #d6baba #694b4b}
+.recipe-removed .recipe-arrow{background:#705353}
+.recipe-arrow{width:1.55rem;height:1rem;background:#666;clip-path:polygon(0 33%,60% 33%,60% 0,100% 50%,60% 100%,60% 67%,0 67%)}
 .table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--border);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
@@ -85,7 +110,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-<a class="brand" href="#top"><img class="brand-icon" src="images/golden_calabash.png" alt="" width="24" height="24">葫蘆神話 Wiki</a>
+<a class="brand" href="#top"><img class="brand-icon" src="images/items/golden_calabash.png" alt="" width="24" height="24">葫蘆神話 Wiki</a>
 <nav class="langs" aria-label="Language"><a href="index.html" hreflang="en" lang="en">English</a><a href="zh-hans.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="zh-hant.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a></nav>
 </div></header>
 <div class="layout" id="top">
@@ -94,6 +119,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <ul>
 <li><a href="#why">引言</a></li>
 <li><a href="#growing">種植葫蘆</a></li>
+<li><a href="#pith">葫蘆瓤</a></li>
 <li><a href="#dried">乾葫蘆</a></li>
 <li><a href="#flask">葫蘆藥瓶</a></li>
 <li><a href="#talisman">畫符台</a></li>
@@ -169,13 +195,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <tr><td>用剪刀剪青果</td><td>一個<strong>小葫蘆</strong>（嫩葫蘆），藤蔓退回開花階段</td></tr>
 <tr><td>直接破壞藤蔓</td><td>葫蘆種子；有果實時連果實一起掉落</td></tr>
 </table></div>
-<p>小葫蘆對應現實中可作蔬菜的嫩葫蘆（瓠瓜），可以食用。</p>
-<h3>葫蘆瓤</h3>
-<p>葫蘆放入合成格可取出葫蘆瓤：一個葫蘆 <strong>4 份</strong>，一個小葫蘆 <strong>2 份</strong>。葫蘆瓤可以生吃，放入熔爐、煙燻爐或營火可烤成<strong>烤葫蘆瓤</strong>，恢復的飢餓值與烤馬鈴薯相同。</p>
-<ul>
-<li><strong>4 份葫蘆瓤</strong>可以合成一塊<strong>葫蘆瓤方塊</strong>，從高處落在上面只受兩成摔落傷害。</li>
-<li>一個<strong>金葫蘆</strong>放入合成格可取出 <strong>4 份金葫蘆瓤</strong>，一個<strong>小金葫蘆</strong>可取出 <strong>2 份</strong>，金葫蘆瓤只能這樣取得。金葫蘆瓤與金胡蘿蔔一樣是高級食物；<strong>4 份金葫蘆瓤</strong>可以合成<strong>金葫蘆瓤方塊</strong>，也可以拆回。金葫蘆瓤用於在鐵砧上修補鎮妖葫蘆，金葫蘆瓤方塊用於擴建乾坤葫蘆內的小島。金葫蘆的取得方式見<a href="#swallows">葫蘆鳥屋與燕子</a>。</li>
-</ul>
+<p>小葫蘆可以擺在地上作裝飾，也可以烤成小乾葫蘆。</p>
 <h3>種子來源</h3>
 <ul>
 <li><strong>野生葫蘆</strong>：在叢林、竹林和熱帶莽原的草地上生成，有的掛著小青葫蘆（葫蘆原產於非洲熱帶草原）。破壞可得種子，用剪刀或絲綢之觸可以整叢取下作為裝飾。</li>
@@ -188,19 +208,39 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 </section>
 
 <section class="card">
+<h2 id="pith">葫蘆瓤</h2>
+<p>在合成格裡，一個葫蘆可取出 <strong>4 份</strong>葫蘆瓤，一個小葫蘆可取出 <strong>2 份</strong>。普通葫蘆瓤是合成材料。吃下<strong>金葫蘆瓤</strong>可達成「原來能吃」進度。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="葫蘆" role="img" aria-label="葫蘆 ×1"><img class="wiki-icon" src="images/items/calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆瓤" role="img" aria-label="葫蘆瓤 ×4"><img class="wiki-icon" src="images/items/calabash_fiber.png" alt="" loading="lazy"><b>4</b></span></div></figure><figure class="recipe-card"><figcaption>葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="小葫蘆（新舊皆可）" role="img" aria-label="小葫蘆（新舊皆可） ×1"><img class="wiki-icon" src="images/items/small_calabashes.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆瓤" role="img" aria-label="葫蘆瓤 ×2"><img class="wiki-icon" src="images/items/calabash_fiber.png" alt="" loading="lazy"><b>2</b></span></div></figure></div>
+<aside class="wiki-note" aria-label="設計註記"><strong>設計註記</strong><p>現實中，有些觀賞葫蘆含有能引起中毒的葫蘆素，煮熟也不能去毒。為避免讓玩家誤以為觀賞葫蘆可以食用，新版取消了普通小葫蘆和葫蘆瓤的食用功能，也移除了烤葫蘆瓤的配方。</p>
+<p>舊存檔裡的小葫蘆、葫蘆瓤和烤葫蘆瓤仍可食用。舊小葫蘆擺放後再收回仍是舊版。新舊葫蘆瓤可以混合合成瓤塊，拆開瓤塊或從舊小葫蘆取瓤都會得到新版材料。</p></aside>
+<ul>
+<li><strong>4 份葫蘆瓤</strong>可以合成一塊<strong>葫蘆瓤方塊</strong>，從高處落在上面只受兩成摔落傷害。</li>
+<li>一個<strong>金葫蘆</strong>放入合成格可取出 <strong>4 份金葫蘆瓤</strong>，一個<strong>小金葫蘆</strong>可取出 <strong>2 份</strong>，金葫蘆瓤只能這樣取得。金葫蘆瓤與金胡蘿蔔一樣是高級食物；<strong>4 份金葫蘆瓤</strong>可以合成<strong>金葫蘆瓤方塊</strong>，也可以拆回。金葫蘆瓤用於在鐵砧上修補鎮妖葫蘆，金葫蘆瓤方塊用於擴建乾坤葫蘆內的小島。金葫蘆的取得方式見<a href="#swallows">葫蘆鳥屋與燕子</a>。</li>
+</ul>
+<div class="recipes"><figure class="recipe-card"><figcaption>葫蘆瓤方塊</figcaption><div class="recipe-flow crafting-flow"><div class="recipe-grid crafting_shaped"><span class="recipe-slot" title="葫蘆瓤（新舊皆可）" role="img" aria-label="葫蘆瓤（新舊皆可） ×1"><img class="wiki-icon" src="images/items/calabash_pith_materials.png" alt="" loading="lazy"></span><span class="recipe-slot" title="葫蘆瓤（新舊皆可）" role="img" aria-label="葫蘆瓤（新舊皆可） ×1"><img class="wiki-icon" src="images/items/calabash_pith_materials.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆瓤（新舊皆可）" role="img" aria-label="葫蘆瓤（新舊皆可） ×1"><img class="wiki-icon" src="images/items/calabash_pith_materials.png" alt="" loading="lazy"></span><span class="recipe-slot" title="葫蘆瓤（新舊皆可）" role="img" aria-label="葫蘆瓤（新舊皆可） ×1"><img class="wiki-icon" src="images/items/calabash_pith_materials.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆瓤方塊" role="img" aria-label="葫蘆瓤方塊 ×1"><img class="wiki-icon" src="images/items/calabash_pith.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="葫蘆瓤方塊" role="img" aria-label="葫蘆瓤方塊 ×1"><img class="wiki-icon" src="images/items/calabash_pith.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆瓤" role="img" aria-label="葫蘆瓤 ×4"><img class="wiki-icon" src="images/items/calabash_fiber.png" alt="" loading="lazy"><b>4</b></span></div></figure><figure class="recipe-card"><figcaption>金葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="金葫蘆" role="img" aria-label="金葫蘆 ×1"><img class="wiki-icon" src="images/items/golden_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×4"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"><b>4</b></span></div></figure><figure class="recipe-card"><figcaption>金葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="小金葫蘆" role="img" aria-label="小金葫蘆 ×1"><img class="wiki-icon" src="images/items/small_golden_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×2"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"><b>2</b></span></div></figure><figure class="recipe-card"><figcaption>金葫蘆瓤方塊</figcaption><div class="recipe-flow crafting-flow"><div class="recipe-grid crafting_shaped"><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤方塊" role="img" aria-label="金葫蘆瓤方塊 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pith.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>金葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="金葫蘆瓤方塊" role="img" aria-label="金葫蘆瓤方塊 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pith.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×4"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"><b>4</b></span></div></figure></div>
+<h3>已移除配方</h3>
+<p>此配方為「葫蘆鳥屋與燕子」功能實裝前的臨時方案。</p>
+<div class="recipes"><figure class="recipe-card recipe-removed"><figcaption>金葫蘆瓤方塊<small>已移除配方</small></figcaption><div class="recipe-flow crafting-flow"><div class="recipe-grid crafting_shaped"><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="葫蘆瓤方塊" role="img" aria-label="葫蘆瓤方塊 ×1"><img class="wiki-icon" src="images/items/calabash_pith.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span><span class="recipe-slot" title="金粒" role="img" aria-label="金粒 ×1"><img class="wiki-icon" src="images/items/gold_nugget.png" alt="" loading="lazy"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤方塊" role="img" aria-label="金葫蘆瓤方塊 ×1"><img class="wiki-icon" src="images/items/golden_calabash_pith.png" alt="" loading="lazy"></span></div></figure></div>
+</section>
+
+<section class="card">
 <h2 id="dried">乾葫蘆</h2>
 <h3>煙燻</h3>
 <p>現實中的葫蘆需要在陰涼通風處放置數月，待瓤和籽乾透、外殼變硬後才能使用。模組中將這一過程簡化為煙燻：把葫蘆放入煙燻爐或營火得到<strong>乾葫蘆</strong>，小葫蘆則變成<strong>小乾葫蘆</strong>。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>乾葫蘆<small>煙燻爐</small></figcaption><div class="recipe-flow"><div class="recipe-grid smoking"><span class="recipe-slot" title="葫蘆" role="img" aria-label="葫蘆 ×1"><img class="wiki-icon" src="images/items/calabash.png" alt="" loading="lazy"></span><img class="smoker-flame" src="images/smoker-flame.png" alt=""></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>小乾葫蘆<small>煙燻爐</small></figcaption><div class="recipe-flow"><div class="recipe-grid smoking"><span class="recipe-slot" title="小葫蘆（新舊皆可）" role="img" aria-label="小葫蘆（新舊皆可） ×1"><img class="wiki-icon" src="images/items/small_calabashes.png" alt="" loading="lazy"></span><img class="smoker-flame" src="images/smoker-flame.png" alt=""></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="小乾葫蘆" role="img" aria-label="小乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_small_calabash.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>擺放</h3>
 <p>各種葫蘆都可以直接擺在地上，並可朝四個方向放置，是圓潤的立體模型，適合擺在桌上、窗台或牆角。</p>
 <h3>染色</h3>
 <p>乾葫蘆和小乾葫蘆可以與任意一種染料合成，染成原版的 16 種顏色，並且可以重新換色。民間有在葫蘆上彩繪、烙畫的傳統手藝。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>紅色乾葫蘆</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="紅色染料" role="img" aria-label="紅色染料 ×1"><img class="wiki-icon" src="images/items/red.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="紅色乾葫蘆" role="img" aria-label="紅色乾葫蘆 ×1"><img class="wiki-icon" src="images/items/red_dried_calabash.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>紅色小乾葫蘆</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="紅色染料" role="img" aria-label="紅色染料 ×1"><img class="wiki-icon" src="images/items/red.png" alt="" loading="lazy"></span><span class="recipe-slot" title="小乾葫蘆" role="img" aria-label="小乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_small_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="紅色小乾葫蘆" role="img" aria-label="紅色小乾葫蘆 ×1"><img class="wiki-icon" src="images/items/red_dried_small_calabash.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>葫蘆燈</h3>
 <figure><img src="images/calabash_lanterns.webp" alt="葫蘆燈" loading="lazy"></figure>
 <p>乾葫蘆與火把合成<strong>葫蘆燈</strong>，小乾葫蘆與火把合成<strong>小葫蘆燈</strong>。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>葫蘆燈</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" title="火把" role="img" aria-label="火把 ×1"><img class="wiki-icon" src="images/items/torch.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆燈" role="img" aria-label="葫蘆燈 ×1"><img class="wiki-icon" src="images/items/calabash_lantern.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>小葫蘆燈</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="小乾葫蘆" role="img" aria-label="小乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_small_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" title="火把" role="img" aria-label="火把 ×1"><img class="wiki-icon" src="images/items/torch.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="小葫蘆燈" role="img" aria-label="小葫蘆燈 ×1"><img class="wiki-icon" src="images/items/small_calabash_lantern.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>紅色葫蘆燈</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="紅色染料" role="img" aria-label="紅色染料 ×1"><img class="wiki-icon" src="images/items/red.png" alt="" loading="lazy"></span><span class="recipe-slot" title="葫蘆燈" role="img" aria-label="葫蘆燈 ×1"><img class="wiki-icon" src="images/items/calabash_lantern.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="紅色葫蘆燈" role="img" aria-label="紅色葫蘆燈 ×1"><img class="wiki-icon" src="images/items/red_calabash_lantern.png" alt="" loading="lazy"></span></div></figure><figure class="recipe-card"><figcaption>紅色小葫蘆燈</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="紅色染料" role="img" aria-label="紅色染料 ×1"><img class="wiki-icon" src="images/items/red.png" alt="" loading="lazy"></span><span class="recipe-slot" title="小葫蘆燈" role="img" aria-label="小葫蘆燈 ×1"><img class="wiki-icon" src="images/items/small_calabash_lantern.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="紅色小葫蘆燈" role="img" aria-label="紅色小葫蘆燈 ×1"><img class="wiki-icon" src="images/items/red_small_calabash_lantern.png" alt="" loading="lazy"></span></div></figure></div>
 <p>現實中的葫蘆燈是在乾葫蘆外殼上鏤刻花紋，點燈後光從縫隙中透出。模組中的葫蘆燈燈身帶有透光的紋縫，亮度分別為 15 和 12，可以放在地上，也可以<strong>倒掛</strong>在方塊下方。燈的顏色繼承所用的乾葫蘆，之後也能用染料換色。</p>
 <h3>乾竹與竹架</h3>
 <p>把竹子放入煙燻爐或營火可得到<strong>乾竹</strong>。乾竹可以像鎖鏈一樣朝三個方向擺放，同一格內最多交叉放置三根，交叉處有麻繩綁紮。用乾竹搭成的竹架可供葫蘆藤攀爬。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>乾竹<small>煙燻爐</small></figcaption><div class="recipe-flow"><div class="recipe-grid smoking"><span class="recipe-slot" title="竹子" role="img" aria-label="竹子 ×1"><img class="wiki-icon" src="images/items/bamboo.png" alt="" loading="lazy"></span><img class="smoker-flame" src="images/smoker-flame.png" alt=""></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="乾竹" role="img" aria-label="乾竹 ×1"><img class="wiki-icon" src="images/items/dried_bamboo.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>掛在竹竿下</h3>
 <p>拿著乾葫蘆、小乾葫蘆（原色或染色）、葫蘆燈或葫蘆鳥屋對著<strong>橫放乾竹的底面</strong>放，就會用一截麻繩掛在竹竿下，可以搭一排晾葫蘆的竹竿。拆掉竹竿，掛著的葫蘆會掉下來。掛著的大乾葫蘆也能用剪刀開洞做成鳥屋，做好後還掛著。</p>
 </section>
@@ -211,6 +251,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>古代郎中走街串巷時，腰間常掛著藥葫蘆。葫蘆密封性好、不易破碎、輕便耐用，是天然的藥瓶。</p>
 <h3>製作</h3>
 <p>任意顏色的<strong>乾葫蘆 + 木製按鈕（作瓶塞）+ 線</strong>合成<strong>葫蘆藥瓶</strong>。藥瓶的顏色取自所用的乾葫蘆，之後也可以用染料換色，瓶內的藥水不受影響。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>葫蘆藥瓶</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" title="任意木製按鈕" role="img" aria-label="任意木製按鈕 ×1"><img class="wiki-icon" src="images/items/wooden_buttons.png" alt="" loading="lazy"></span><span class="recipe-slot" title="線" role="img" aria-label="線 ×1"><img class="wiki-icon" src="images/items/string.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆藥瓶" role="img" aria-label="葫蘆藥瓶 ×1"><img class="wiki-icon" src="images/items/calabash_flask.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>容量</h3>
 <p>一個葫蘆藥瓶可以裝 <strong>16 份</strong>同一種藥水，每喝一口減少一份，物品欄中的餘量條顯示藥水的顏色。</p>
 <ul>
@@ -219,6 +260,9 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <li><strong>補充</strong>：在物品欄中拿著同種藥水點擊藥瓶，可以倒入一份。</li>
 <li><strong>其他模組的飲品</strong>：也可以裝進藥瓶。模組包作者可以透過物品標籤 <code>calabash:flask_drinks</code> 新增更多飲品。</li>
 </ul>
+<h3>生存模組與水質</h3>
+<p>在 1.20.1 Forge 或 1.21.1 NeoForge 上單獨安裝傳說生存或口渴後，可在藥瓶說明中查看水質。只有相同水質的水才能補充或互倒，只有純淨水能用來釀造。</p>
+<p>傳說生存可用熔爐或高爐淨化整壺水。口渴可用營火提升一級水質，或用熔爐提升兩級。水越多，加熱時間越長。牛奶桶和直接擠取的牛奶按三口一桶補水，瓶裝奶按原瓶計算，兩種奶不能混裝。</p>
 <h3>釀造</h3>
 <p>把裝有水或藥水的葫蘆藥瓶放入<strong>釀造台</strong>原本放玻璃瓶的位置，按原版配方加入材料，<strong>整瓶藥水會一起釀造</strong>成新的藥水，延長時間、提升等級、轉換效果均可，一次就是 16 口。</p>
 <h3>酒館飲品</h3>
@@ -231,6 +275,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>在神話傳說中，普通的葫蘆要經過畫符施法才能成為法寶。模組中的四件葫蘆法寶（<strong>收妖葫蘆</strong>、<strong>鎮妖葫蘆</strong>、<strong>騰雲葫蘆</strong>、<strong>乾坤葫蘆</strong>）都需要在<strong>畫符台</strong>上畫符製作。</p>
 <h3>製作畫符台</h3>
 <p>上排放置紙、墨囊、紙，下方用木材擺成桌子形狀，即可合成畫符台，開局就能做。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>畫符台</figcaption><div class="recipe-flow crafting-flow"><div class="recipe-grid crafting_shaped"><span class="recipe-slot" title="紙" role="img" aria-label="紙 ×1"><img class="wiki-icon" src="images/items/paper.png" alt="" loading="lazy"></span><span class="recipe-slot" title="墨囊" role="img" aria-label="墨囊 ×1"><img class="wiki-icon" src="images/items/ink_sac.png" alt="" loading="lazy"></span><span class="recipe-slot" title="紙" role="img" aria-label="紙 ×1"><img class="wiki-icon" src="images/items/paper.png" alt="" loading="lazy"></span><span class="recipe-slot" title="任意木材" role="img" aria-label="任意木材 ×1"><img class="wiki-icon" src="images/items/planks.png" alt="" loading="lazy"></span><span class="recipe-slot" title="任意木材" role="img" aria-label="任意木材 ×1"><img class="wiki-icon" src="images/items/planks.png" alt="" loading="lazy"></span><span class="recipe-slot" title="任意木材" role="img" aria-label="任意木材 ×1"><img class="wiki-icon" src="images/items/planks.png" alt="" loading="lazy"></span><span class="recipe-slot" title="任意木材" role="img" aria-label="任意木材 ×1"><img class="wiki-icon" src="images/items/planks.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" title="任意木材" role="img" aria-label="任意木材 ×1"><img class="wiki-icon" src="images/items/planks.png" alt="" loading="lazy"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="畫符台" role="img" aria-label="畫符台 ×1"><img class="wiki-icon" src="images/items/talisman_desk.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>畫符方法</h3>
 <p>打開畫符台，左側三個格子分別放入<strong>指定材料、墨囊、乾葫蘆</strong>，中間是畫布，右上角是參考符樣。</p>
 <ol>
@@ -255,6 +300,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>方士是古代通曉符籙、丹藥與方術的人。模組中方士是一種村民職業，工作方塊是<strong>畫符台</strong>：在沒有工作的村民附近放一個畫符台，他就可能當上方士。新生成的村莊裡也會有方士的屋子（原版五種村莊的製圖師小屋，裡面的製圖台換成了畫符台），出現得和製圖師小屋差不多。</p>
 <ul>
 <li><strong>收購</strong>：墨囊、紙、紅色染料、螢光墨囊。</li>
+<li><strong>補充墨囊</strong>：學徒及以上的方士固定出售墨囊，1 顆綠寶石買 1 個，每輪補貨可買 4 個。</li>
 <li><strong>出售</strong>：葫蘆種子、隨機顏色的乾葫蘆、葫蘆燈、葫蘆鳥屋、裝著治療藥水的葫蘆藥瓶和葫蘆絲；等級高了還賣收妖葫蘆、乾坤葫蘆和鎮妖葫蘆（要再加一點紅色染料、終界珍珠或螢光墨囊）。</li>
 <li>神秘的葫蘆種子不賣，還是得靠鳥屋裡的燕子帶回來。</li>
 </ul>
@@ -265,6 +311,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>《西遊記》平頂山一難中，銀角大王手持紫金紅葫蘆，叫一聲名字，孫悟空應聲便被吸了進去。<strong>收妖葫蘆</strong>的設定來源於此。</p>
 <h3>做法</h3>
 <p>在<a href="#talisman">畫符台</a>放入<strong>終界珍珠 + 墨囊 + 小乾葫蘆</strong>，再畫出<strong>漩渦</strong>符。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>收妖葫蘆<small>畫符台</small></figcaption><div class="recipe-flow"><div class="recipe-grid talisman"><span class="recipe-slot" title="終界珍珠" role="img" aria-label="終界珍珠 ×1"><img class="wiki-icon" src="images/items/ender_pearl.png" alt="" loading="lazy"></span><span class="recipe-slot" title="墨囊" role="img" aria-label="墨囊 ×1"><img class="wiki-icon" src="images/items/ink_sac.png" alt="" loading="lazy"></span><span class="recipe-slot" title="小乾葫蘆" role="img" aria-label="小乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_small_calabash.png" alt="" loading="lazy"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="收妖葫蘆" role="img" aria-label="收妖葫蘆 ×1"><img class="wiki-icon" src="images/items/sealing_calabash.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>用法</h3>
 <ul>
 <li><strong>對著生物使用</strong>：把生物收進葫蘆。</li>
@@ -289,6 +336,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>收妖葫蘆負責收妖，<strong>鎮妖葫蘆</strong>則把妖物壓在葫蘆之下。葫蘆腰間繫著紅繩，表面刻有天雷紋。</p>
 <h3>做法</h3>
 <p>在<a href="#talisman">畫符台</a>放入<strong>終界之眼 + 墨囊 + 乾葫蘆</strong>，再畫出<strong>天雷</strong>符。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>鎮妖葫蘆<small>畫符台</small></figcaption><div class="recipe-flow"><div class="recipe-grid talisman"><span class="recipe-slot" title="終界之眼" role="img" aria-label="終界之眼 ×1"><img class="wiki-icon" src="images/items/ender_eye.png" alt="" loading="lazy"></span><span class="recipe-slot" title="墨囊" role="img" aria-label="墨囊 ×1"><img class="wiki-icon" src="images/items/ink_sac.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="鎮妖葫蘆" role="img" aria-label="鎮妖葫蘆 ×1"><img class="wiki-icon" src="images/items/quelling_calabash.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>用法</h3>
 <p>右鍵擲出後，鎮妖葫蘆會像終界之眼一樣飛向 32 格內最近的敵對生物，懸停在其頭頂，然後<strong>變成一只五格高的巨大葫蘆</strong>砸下。</p>
 <ul>
@@ -305,6 +353,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p>神仙騰雲駕霧，<strong>騰雲葫蘆</strong>讓你也能坐著葫蘆上天。葫蘆身上畫著一朵祥雲，在<a href="#talisman">畫符台</a>上製作。</p>
 <h3>做法</h3>
 <p>在<a href="#talisman">畫符台</a>放入<strong>羽毛 + 墨囊 + 乾葫蘆</strong>，再畫出<strong>祥雲</strong>符。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>騰雲葫蘆<small>畫符台</small></figcaption><div class="recipe-flow"><div class="recipe-grid talisman"><span class="recipe-slot" title="羽毛" role="img" aria-label="羽毛 ×1"><img class="wiki-icon" src="images/items/feather.png" alt="" loading="lazy"></span><span class="recipe-slot" title="墨囊" role="img" aria-label="墨囊 ×1"><img class="wiki-icon" src="images/items/ink_sac.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="騰雲葫蘆" role="img" aria-label="騰雲葫蘆 ×1"><img class="wiki-icon" src="images/items/cloud_calabash.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>放出與收回</h3>
 <ul>
 <li>右鍵放出，葫蘆由小變大，橫躺著浮在離地半格的地方。</li>
@@ -362,6 +411,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <p><strong>乾坤葫蘆</strong>取材於壺公「壺中天地」的故事，是一個可以隨身攜帶的空間。</p>
 <h3>做法</h3>
 <p>在<a href="#talisman">畫符台</a>放入<strong>指南針 + 墨囊 + 乾葫蘆</strong>，再畫出<strong>回</strong>符。</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>乾坤葫蘆<small>畫符台</small></figcaption><div class="recipe-flow"><div class="recipe-grid talisman"><span class="recipe-slot" title="指南針" role="img" aria-label="指南針 ×1"><img class="wiki-icon" src="images/items/compass.png" alt="" loading="lazy"></span><span class="recipe-slot" title="墨囊" role="img" aria-label="墨囊 ×1"><img class="wiki-icon" src="images/items/ink_sac.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾葫蘆" role="img" aria-label="乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="乾坤葫蘆" role="img" aria-label="乾坤葫蘆 ×1"><img class="wiki-icon" src="images/items/realm_calabash.png" alt="" loading="lazy"></span></div></figure></div>
 <h3>進入</h3>
 <p>把乾坤葫蘆放在地上，它會從小葫蘆長成一人多高的大葫蘆，<strong>右鍵即可進入</strong>。</p>
 <p>內部是一片虛空，中間懸浮著一座 <strong>9×9</strong> 的小島，整座島由<strong>葫蘆瓤方塊</strong>構成，中央是發光的<strong>葫蘆口</strong>，上空懸掛著方形的葫蘆口，隨外界的晝夜明暗變化。玩家可以在島上建造、種植、放置箱子，但不能在小島範圍以外建造。</p>
@@ -371,7 +421,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <li>從<strong>島邊跳下</strong>，不會受到傷害，直接回到外面。</li>
 </ul>
 <h3>攜帶</h3>
-<p>把葫蘆挖下後，它會記住內部的空間。換一個地方重新放下再進入，仍是原來的小島，箱子裡的物品保持不變。每製作一只新的乾坤葫蘆，就對應一座新的小島。</p>
+<p>放下的乾坤葫蘆可以徒手或用任何工具回收，<strong>用斧頭最快</strong>。回收後，葫蘆會記住內部的空間。換一個地方重新放下再進入，仍是原來的小島，箱子裡的物品保持不變。每製作一只新的乾坤葫蘆，就對應一座新的小島。</p>
 <h3>擴建</h3>
 <p>拿著<strong>金葫蘆瓤方塊</strong>右鍵葫蘆口，可以把小島四周各擴大一圈。第 1 次擴建需要 1 塊，第 2 次需要 2 塊，以此類推，可以分多次放入，預設最多擴建 28 次，小島從 9×9 擴大到 <strong>65×65</strong>（上限最大可以調到 511×511，消耗倍率也能改，見<a href="#config">設定檔</a>）。</p>
 <p>擴建時只往新多出來的一圈補葫蘆瓤，不會把島裡挖出的地下室填上。新的一圈從島面開始一層層往下長出來，邊上冒出光點。邊長超過約 125 後，島的倒錐底部會碰到維度底部，變成平底。</p>
@@ -399,6 +449,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <h2 id="hulusi">葫蘆絲</h2>
 <p><strong>葫蘆絲</strong>是雲南傣族等民族的傳統樂器，以一只葫蘆作氣室，插上竹管吹奏，音色柔美婉轉。</p>
 <p><strong>一個小乾葫蘆與三根乾竹</strong>合成葫蘆絲，顏色取自所用的小乾葫蘆。葫蘆絲用於指揮葫蘆傀儡：</p>
+<div class="recipes"><figure class="recipe-card"><figcaption>葫蘆絲</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="小乾葫蘆" role="img" aria-label="小乾葫蘆 ×1"><img class="wiki-icon" src="images/items/dried_small_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾竹" role="img" aria-label="乾竹 ×1"><img class="wiki-icon" src="images/items/dried_bamboo.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾竹" role="img" aria-label="乾竹 ×1"><img class="wiki-icon" src="images/items/dried_bamboo.png" alt="" loading="lazy"></span><span class="recipe-slot" title="乾竹" role="img" aria-label="乾竹 ×1"><img class="wiki-icon" src="images/items/dried_bamboo.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="葫蘆絲" role="img" aria-label="葫蘆絲 ×1"><img class="wiki-icon" src="images/items/hulusi.png" alt="" loading="lazy"></span></div></figure></div>
 <ul>
 <li><strong>召集葫蘆傀儡</strong>：右鍵吹奏，32 格內屬於自己的葫蘆傀儡會停下工作，跟隨玩家一分鐘。跟隨途中再吹奏一次，傀儡會把家設在吹奏時所站的位置，可以用這種方式把傀儡帶到新的農場。</li>
 <li><strong>指定存放的箱子</strong>：拿著葫蘆絲潛行右鍵箱子、木桶或界伏盒，出現綠色星星粒子即標記為「優先存放」（大箱子兩半一起標記；再次點擊取消標記，出現煙霧粒子）。傀儡存放收穫時，活動範圍內有已標記且未裝滿的箱子時優先放入。</li>
@@ -489,20 +540,26 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <li>成熟的金果摘下得到<strong>金葫蘆</strong>，可以像葫蘆一樣擺放，合成 4 份金葫蘆瓤。</li>
 <li>未成熟的金果用剪刀剪下得到<strong>小金葫蘆</strong>，可以食用，恢復 12 點飢餓值，飽和度很高；也可以合成 2 份金葫蘆瓤。</li>
 </ul>
+<div class="recipes"><figure class="recipe-card"><figcaption>金葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="金葫蘆" role="img" aria-label="金葫蘆 ×1"><img class="wiki-icon" src="images/items/golden_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×4"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"><b>4</b></span></div></figure><figure class="recipe-card"><figcaption>金葫蘆瓤</figcaption><div class="recipe-flow crafting-flow"><small class="recipe-badge">無序合成</small><div class="recipe-grid crafting_shapeless"><span class="recipe-slot" title="小金葫蘆" role="img" aria-label="小金葫蘆 ×1"><img class="wiki-icon" src="images/items/small_golden_calabash.png" alt="" loading="lazy"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span><span class="recipe-slot" aria-hidden="true"></span></div><span class="recipe-arrow" aria-hidden="true"></span><span class="recipe-slot" title="金葫蘆瓤" role="img" aria-label="金葫蘆瓤 ×2"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy"><b>2</b></span></div></figure></div>
 </section>
 
 <section class="card">
 <h2 id="items">物品一覽</h2>
 <div class="table-wrap"><table>
 <tr><th>類別</th><th>內容</th></tr>
-<tr><td>作物</td><td>葫蘆種子、神秘的葫蘆種子、葫蘆藤、野生葫蘆</td></tr>
-<tr><td>食物與材料</td><td>葫蘆、小葫蘆、金葫蘆、小金葫蘆、乾葫蘆、小乾葫蘆、葫蘆瓤、烤葫蘆瓤、金葫蘆瓤、乾竹</td></tr>
-<tr><td>方塊</td><td>葫蘆瓤方塊、金葫蘆瓤方塊、畫符台、泥燕窩</td></tr>
-<tr><td>裝飾</td><td>葫蘆擺件（16 色）、葫蘆燈與小葫蘆燈（16 色，可倒掛）、葫蘆鳥屋（17 色）、乾竹架</td></tr>
-<tr><td>器物</td><td>葫蘆藥瓶、葫蘆絲</td></tr>
-<tr><td>法寶</td><td>收妖葫蘆、鎮妖葫蘆、騰雲葫蘆、乾坤葫蘆、乾坤葫蘆分身（均可染色）</td></tr>
-<tr><td>生物</td><td>葫蘆傀儡、燕子</td></tr>
-<tr><td>村民</td><td>方士職業</td></tr>
+<tr><td>作物</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_seeds.png" alt="" loading="lazy">葫蘆種子</span><span class="wiki-item"><img class="wiki-icon" src="images/items/mysterious_calabash_seeds.png" alt="" loading="lazy">神秘的葫蘆種子</span><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_vine.png" alt="" loading="lazy">葫蘆藤</span><span class="wiki-item"><img class="wiki-icon" src="images/items/wild_calabash.png" alt="" loading="lazy">野生葫蘆</span></td></tr>
+<tr><td>食物與材料</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash.png" alt="" loading="lazy">葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/small_calabash.png" alt="" loading="lazy">小葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/golden_calabash.png" alt="" loading="lazy">金葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/small_golden_calabash.png" alt="" loading="lazy">小金葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/dried_calabash.png" alt="" loading="lazy">乾葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/dried_small_calabash.png" alt="" loading="lazy">小乾葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_fiber.png" alt="" loading="lazy">葫蘆瓤</span><span class="wiki-item"><img class="wiki-icon" src="images/items/golden_calabash_pulp.png" alt="" loading="lazy">金葫蘆瓤</span><span class="wiki-item"><img class="wiki-icon" src="images/items/dried_bamboo.png" alt="" loading="lazy">乾竹</span></td></tr>
+<tr><td>方塊</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_pith.png" alt="" loading="lazy">葫蘆瓤方塊</span><span class="wiki-item"><img class="wiki-icon" src="images/items/golden_calabash_pith.png" alt="" loading="lazy">金葫蘆瓤方塊</span><span class="wiki-item"><img class="wiki-icon" src="images/items/talisman_desk.png" alt="" loading="lazy">畫符台</span><span class="wiki-item"><img class="wiki-icon" src="images/items/swallow_nest.png" alt="" loading="lazy">泥燕窩</span></td></tr>
+<tr><td>裝飾</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/red_dried_calabash.png" alt="" loading="lazy">葫蘆擺件（16 色）</span><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_lantern.png" alt="" loading="lazy">葫蘆燈</span><span class="wiki-item"><img class="wiki-icon" src="images/items/small_calabash_lantern.png" alt="" loading="lazy">小葫蘆燈（16 色，可倒掛）</span><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_birdhouse.png" alt="" loading="lazy">葫蘆鳥屋（17 色）</span><span class="wiki-item"><img class="wiki-icon" src="images/items/dried_bamboo.png" alt="" loading="lazy">乾竹架</span></td></tr>
+<tr><td>器物</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_flask.png" alt="" loading="lazy">葫蘆藥瓶</span><span class="wiki-item"><img class="wiki-icon" src="images/items/hulusi.png" alt="" loading="lazy">葫蘆絲</span></td></tr>
+<tr><td>法寶</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/sealing_calabash.png" alt="" loading="lazy">收妖葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/quelling_calabash.png" alt="" loading="lazy">鎮妖葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/cloud_calabash.png" alt="" loading="lazy">騰雲葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/realm_calabash.png" alt="" loading="lazy">乾坤葫蘆</span><span class="wiki-item"><img class="wiki-icon" src="images/items/realm_echo.png" alt="" loading="lazy">乾坤葫蘆分身（均可染色）</span></td></tr>
+<tr><td>生物</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/calabash_puppet_spawn_egg_new.png" alt="" loading="lazy">葫蘆傀儡</span><span class="wiki-item"><img class="wiki-icon" src="images/items/swallow_spawn_egg_new.png" alt="" loading="lazy">燕子</span></td></tr>
+<tr><td>村民</td><td><span class="wiki-item"><img class="wiki-icon" src="images/items/villager_spawn_egg.png" alt="" loading="lazy">方士職業</span></td></tr>
+</table></div>
+<h3>已移除物品</h3>
+<div class="table-wrap"><table class="removed-items">
+<tr><th>物品</th><th>相容說明</th></tr>
+<tr><td><span class="wiki-item"><img class="wiki-icon" src="images/items/baked_calabash_pulp.png" alt="" loading="lazy">烤葫蘆瓤</span></td><td>舊存檔中已有的烤葫蘆瓤仍可食用。</td></tr>
 </table></div>
 <p>葫蘆類物品拿在手中時顯示為立體模型：葫蘆豎著托在手上，藥瓶帶瓶塞和繩子，收妖葫蘆有紅色瓶塞和紫色繩結。</p>
 </section>
@@ -520,6 +577,7 @@ footer{border-top:1px solid var(--border);color:var(--muted);font-size:13px;text
 <tr><td>26.2</td><td>NeoForge、Fabric、Forge</td></tr>
 <tr><td>26.3</td><td>NeoForge、Fabric、Forge</td></tr>
 <tr><td>26.4</td><td>NeoForge、Fabric、Forge</td></tr>
+<tr><td>26.4.1</td><td>NeoForge、Fabric、Forge</td></tr>
 </table></div>
 <p>Fabric 版需要安裝 Fabric API；NeoForge 版和 Forge 版無需其他前置模組。</p>
 <p>語言：英文、簡體中文、繁體中文、日文。</p>
